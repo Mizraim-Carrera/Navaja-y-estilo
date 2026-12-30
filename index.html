@@ -4,9 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Navaja &amp; Estilo — Barbería y Reservas</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -62,7 +60,7 @@
       .marquee-track { animation: none; }
     }
     @media print {
-      header, footer, .no-print { display: none !important; }
+      header, footer, main, .no-print { display: none !important; }
       #print-area { display: block !important; box-shadow: none !important; border: 1px solid #CBD5E1 !important; }
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -73,7 +71,6 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased overflow-x-hidden selection:bg-royal/20 selection:text-navy">
 
-  <!-- Banner superior configurable de avisos especiales -->
   <div id="public-banner" class="hidden bg-navySoft text-white text-xs sm:text-sm py-2.5 px-4 text-center border-b border-navyMid no-print">
     <div class="max-w-6xl mx-auto flex items-center justify-center gap-2">
       <svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -83,10 +80,8 @@
     </div>
   </div>
 
-  <!-- Barra de navegación fija -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-borderSubtle no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Marca y estado en vivo -->
       <a href="#inicio" class="flex items-center gap-3 min-w-0 group shrink-0">
         <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-navy text-white flex items-center justify-center group-hover:bg-royal transition-colors shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -97,65 +92,60 @@
           <span class="font-serif text-base sm:text-lg font-bold tracking-tight text-navy block truncate">Navaja &amp; Estilo</span>
           <span id="header-live-status" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-steel truncate max-w-[190px] sm:max-w-xs">
             <span class="w-1.5 h-1.5 rounded-full bg-silver shrink-0"></span>
-            Calculando horario...
+            Consultando horario...
           </span>
         </div>
       </a>
 
-      <!-- Enlaces escritorio -->
       <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-steel">
         <a href="#inicio" class="hover:text-navy transition-colors">Inicio</a>
         <a href="#servicios" class="hover:text-navy transition-colors">Servicios</a>
         <a href="#productos" class="hover:text-navy transition-colors">Productos</a>
         <a href="#agendar" class="hover:text-navy transition-colors">Agendar cita</a>
-        <a href="#mis-citas" class="hover:text-navy transition-colors">Mis citas</a>
+        <a href="#mis-citas" class="hover:text-navy transition-colors">Mis reservas</a>
         <a href="#horarios" class="hover:text-navy transition-colors">Horarios</a>
       </nav>
 
-      <!-- Acciones derecha -->
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-borderSubtle bg-iceSoft text-navy hover:border-royal hover:text-royal transition-colors">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/>
+        <a href="#productos-carrito" id="header-cart-btn" class="relative inline-flex items-center justify-center p-2.5 rounded-xl border border-borderSubtle bg-white text-navy hover:border-royal hover:text-royal transition-colors" aria-label="Carrito de productos">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/>
           </svg>
-          <span class="hidden sm:inline">Panel barbero</span>
-          <span class="sm:hidden">Panel</span>
-        </button>
-        <a href="#agendar" class="hidden sm:inline-flex items-center px-4 py-2 rounded-xl text-sm font-semibold bg-navy text-white hover:bg-royal transition-colors">
+          <span id="header-cart-count" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-royal text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </a>
+        <a href="#agendar" class="inline-flex items-center px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy text-white hover:bg-royal transition-colors whitespace-nowrap">
           Agendar cita
         </a>
       </div>
     </div>
 
-    <!-- Navegación móvil compacta -->
     <div class="lg:hidden flex items-center justify-around border-t border-borderSubtle bg-iceBg/90 px-2 py-2 text-[11px] sm:text-xs font-medium text-steel overflow-x-auto gap-1">
       <a href="#inicio" class="px-2 py-1 hover:text-navy whitespace-nowrap">Inicio</a>
       <a href="#servicios" class="px-2 py-1 hover:text-navy whitespace-nowrap">Servicios</a>
       <a href="#productos" class="px-2 py-1 hover:text-navy whitespace-nowrap">Productos</a>
       <a href="#agendar" class="px-2 py-1 text-royal font-bold whitespace-nowrap">Agendar</a>
-      <a href="#mis-citas" class="px-2 py-1 hover:text-navy whitespace-nowrap">Mis citas</a>
+      <a href="#mis-citas" class="px-2 py-1 hover:text-navy whitespace-nowrap">Reservas</a>
       <a href="#horarios" class="px-2 py-1 hover:text-navy whitespace-nowrap">Horarios</a>
     </div>
   </header>
 
-  <!-- Contenido principal -->
   <main class="flex-1 no-print">
 
-    <!-- 1. INICIO / HERO -->
+    <!-- INICIO -->
     <section id="inicio" class="bg-gradient-to-b from-white to-iceBg border-b border-borderSubtle">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 md:pt-16 md:pb-20">
         <div class="grid md:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div class="md:col-span-7 space-y-6">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-iceSoft border border-borderSubtle text-xs font-semibold text-navyMid">
               <span class="w-2 h-2 rounded-full bg-royal"></span>
-              Barbería de autor · Atiende César · Estado de México, MX
+              Barbería de autor · Atiende César
             </div>
             <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-navy leading-[1.08]">
               Corte preciso.<br>
               <span class="text-royal italic font-medium">Sin filas</span> ni esperas.
             </h1>
             <p class="text-base sm:text-lg text-steel max-w-xl leading-relaxed">
-              Agenda tu turno por hora en línea, aparta con transferencia bancaria y adquiere productos profesionales para el cuidado de tu corte y barba.
+              Agenda tu turno en línea, aparta con transferencia bancaria y reserva tus productos profesionales para recoger en tu visita.
             </p>
             <div class="flex flex-wrap items-center gap-3 pt-1">
               <a href="#agendar" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-navy text-white font-semibold text-sm hover:bg-royal transition-colors shadow-sm">
@@ -173,7 +163,7 @@
               </div>
               <div>
                 <p class="font-serif font-bold text-2xl text-navy">12:00–20:00</p>
-                <p class="text-xs text-steel">Lun a Sáb · por hora</p>
+                <p class="text-xs text-steel">Lun a Sáb</p>
               </div>
               <div>
                 <p class="font-serif font-bold text-2xl text-navy" id="hero-min-anticipation">15 min</p>
@@ -182,29 +172,26 @@
             </div>
           </div>
 
-          <!-- Tarjeta de estado en vivo -->
           <div class="md:col-span-5">
             <div class="bg-navy rounded-3xl border border-navyMid p-6 sm:p-7 shadow-lg space-y-5 text-white">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase tracking-widest text-sky-300">Estado en vivo</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-300">Estado actual</span>
                 <span id="hero-local-clock" class="text-xs font-semibold text-white bg-navyMid px-2.5 py-1 rounded-full border border-white/10">Hora local: --:--</span>
               </div>
 
-              <div id="hero-status-card" class="p-4 sm:p-5 rounded-2xl border space-y-1.5 bg-white text-navy">
-                <!-- Dinámico -->
-              </div>
+              <div id="hero-status-card" class="p-4 sm:p-5 rounded-2xl border space-y-1.5 bg-white text-navy"></div>
 
               <div class="text-xs text-slate-300 space-y-2.5 pt-2 border-t border-white/10">
                 <div class="flex items-start gap-2.5">
                   <svg class="w-4 h-4 text-sky-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
-                  <span id="hero-today-date-label">Cargando fecha local...</span>
+                  <span id="hero-today-date-label">Cargando fecha...</span>
                 </div>
                 <div class="flex items-start gap-2.5">
                   <svg class="w-4 h-4 text-sky-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
-                  <span>Av. Principal #240, Local 4, Col. Centro, Edo. de México</span>
+                  <a href="https://maps.app.goo.gl/w5SVrjUpcm2HcWsq6" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-2">Barbería de César — Ver ubicación</a>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-2">
-                  <span class="text-slate-300">WhatsApp citas:</span>
+                  <span class="text-slate-300">WhatsApp:</span>
                   <a id="hero-wa-link" href="https://wa.me/525658873798" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-300 hover:text-white underline-offset-2 hover:underline">56 5887 3798</a>
                 </div>
               </div>
@@ -214,14 +201,12 @@
       </div>
     </section>
 
-    <!-- BANNER DESPLAZÁNDOSE A LA DERECHA (SEPARADO DEL MENÚ "SERVICIOS") -->
+    <!-- CARRUSEL DE SERVICIOS -->
     <div class="marquee-wrapper bg-navy text-white py-3.5 overflow-x-hidden border-b border-navyMid no-print" aria-label="Carrusel de servicios">
-      <div id="services-marquee-track" class="marquee-track items-center gap-4 px-2">
-        <!-- Generado dinámicamente por renderServicesMarquee() -->
-      </div>
+      <div id="services-marquee-track" class="marquee-track items-center gap-4 px-2"></div>
     </div>
 
-    <!-- 2. SERVICIOS -->
+    <!-- SERVICIOS -->
     <section id="servicios" class="bg-white py-14 md:py-20 border-b border-borderSubtle">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -229,42 +214,150 @@
             <p class="text-xs font-bold uppercase tracking-widest text-royal mb-2">Catálogo</p>
             <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy">Servicios y precios</h2>
           </div>
-          <p class="text-sm text-steel max-w-sm">Precios en pesos mexicanos (MXN). Turnos por hora con atención personalizada de <strong class="text-navy">César</strong>.</p>
+          <p class="text-sm text-steel max-w-sm">Precios en pesos mexicanos (MXN). Atención personalizada de <strong class="text-navy">César</strong>.</p>
         </div>
 
-        <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- Renderizado dinámicamente -->
-        </div>
+        <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </section>
 
-    <!-- 3. PRODUCTOS -->
+    <!-- PRODUCTOS Y CARRITO -->
     <section id="productos" class="bg-iceBg py-14 md:py-20 border-b border-borderSubtle">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p class="text-xs font-bold uppercase tracking-widest text-royal mb-2">Tienda en barbería</p>
             <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy">Productos</h2>
           </div>
-          <p class="text-sm text-steel max-w-md">Consulta disponibilidad real en inventario y aparta tu producto directamente por WhatsApp para recoger en tu visita.</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <p class="text-sm text-steel max-w-sm">Agrega productos a tu carrito, aparta con transferencia y recoge en barbería.</p>
+            <a href="#productos-carrito" id="products-cart-summary-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy text-white text-xs sm:text-sm font-semibold hover:bg-royal transition-colors shadow-sm shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+              <span id="products-cart-summary-text">Carrito (0)</span>
+            </a>
+          </div>
         </div>
 
-        <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- Renderizado dinámicamente -->
+        <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <!-- Carrito y apartado de productos -->
+        <div id="productos-carrito" class="bg-white rounded-3xl border border-borderSubtle p-5 sm:p-8 shadow-sm scroll-mt-24">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-borderSubtle">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-royal">Apartado de productos</p>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-1">Tu carrito</h3>
+            </div>
+            <button type="button" id="btn-clear-cart" onclick="clearProductCart()" class="hidden self-start sm:self-auto px-3.5 py-1.5 rounded-xl border border-borderSubtle text-xs font-semibold text-steel hover:text-danger hover:border-red-200 hover:bg-dangerBg transition-colors">
+              Vaciar carrito
+            </button>
+          </div>
+
+          <div id="cart-empty-state" class="py-8 text-center space-y-2">
+            <p class="text-sm font-semibold text-navy">Tu carrito está vacío.</p>
+            <p class="text-xs text-steel">Agrega uno o más productos del catálogo para calcular tu adelanto y apartarlos.</p>
+          </div>
+
+          <div id="cart-checkout-area" class="hidden grid md:grid-cols-12 gap-8">
+            <div class="md:col-span-7 space-y-5">
+              <div id="cart-items-list" class="space-y-3"></div>
+
+              <div class="pt-4 border-t border-borderSubtle space-y-4">
+                <h4 class="font-bold text-base text-navy">Tus datos para apartar el pedido</h4>
+                <div class="grid sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="order-client-name" class="block text-xs font-semibold text-navy mb-1.5">Nombre completo *</label>
+                    <input type="text" id="order-client-name" placeholder="Ej. Carlos Mendoza" class="w-full px-4 py-2.5 rounded-xl border border-borderSubtle bg-iceBg/50 text-sm focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal">
+                  </div>
+                  <div>
+                    <label for="order-client-phone" class="block text-xs font-semibold text-navy mb-1.5">WhatsApp (10 dígitos) *</label>
+                    <input type="tel" id="order-client-phone" maxlength="10" placeholder="Ej. 5512345678" class="w-full px-4 py-2.5 rounded-xl border border-borderSubtle bg-iceBg/50 text-sm focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal">
+                  </div>
+                </div>
+                <div>
+                  <label for="order-client-notes" class="block text-xs font-semibold text-navy mb-1.5">Notas o día estimado de recolección (opcional)</label>
+                  <textarea id="order-client-notes" rows="2" placeholder="Ej. Paso el viernes por la tarde..." class="w-full px-4 py-2.5 rounded-xl border border-borderSubtle bg-iceBg/50 text-sm focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal"></textarea>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-2xl bg-iceSoft border-2 border-royal/30 space-y-3">
+                  <div class="flex items-start gap-2.5">
+                    <svg class="w-5 h-5 text-royal shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg>
+                    <div class="text-xs sm:text-sm text-navy leading-relaxed">
+                      <strong class="block font-bold text-navy">Pago de adelanto por transferencia bancaria</strong>
+                      <span id="order-transfer-required-msg">Para confirmar y poder entregar tus productos, realiza el adelanto por transferencia y envía tu comprobante de pago junto con tu folio al WhatsApp del barbero.</span>
+                    </div>
+                  </div>
+                  <div id="order-bank-details" class="bg-white rounded-xl border border-borderSubtle p-3.5 text-xs space-y-2"></div>
+                </div>
+
+                <label class="flex items-start gap-2.5 p-3 rounded-xl bg-iceBg/60 border border-borderSubtle cursor-pointer">
+                  <input type="checkbox" id="order-accept-policy" class="mt-0.5 rounded border-borderSubtle text-royal focus:ring-royal">
+                  <span class="text-xs text-steel leading-relaxed">
+                    Entiendo que se requiere el <strong class="text-navy">adelanto por transferencia</strong> y enviar el <strong class="text-navy">comprobante de pago</strong> por WhatsApp para apartar y entregar mis productos.
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex flex-col justify-between gap-4">
+              <div class="bg-iceBg rounded-2xl border border-borderSubtle p-5 space-y-3">
+                <h4 class="font-bold text-xs uppercase tracking-widest text-royal">Resumen del pedido</h4>
+                <div id="cart-totals-summary" class="space-y-2 text-sm"></div>
+              </div>
+
+              <button type="button" id="btn-confirm-order" onclick="confirmProductOrder()" class="w-full py-3.5 rounded-xl bg-navy text-white font-semibold text-sm hover:bg-royal transition-colors shadow-sm flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                Confirmar pedido y obtener comprobante
+              </button>
+            </div>
+          </div>
+
+          <!-- Comprobante de pedido -->
+          <div id="order-receipt" class="hidden space-y-6">
+            <div class="text-center max-w-md mx-auto">
+              <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto mb-3">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+              </div>
+              <h4 class="font-serif text-2xl sm:text-3xl font-bold text-navy">¡Pedido apartado!</h4>
+              <p class="text-sm text-steel mt-1">Tu folio ya quedó registrado.</p>
+            </div>
+
+            <div id="order-receipt-alert" class="max-w-lg mx-auto p-4 rounded-2xl bg-iceSoft border-2 border-royal/40 text-xs sm:text-sm text-navy leading-relaxed"></div>
+
+            <div id="order-receipt-card" class="max-w-lg mx-auto bg-iceBg/50 rounded-2xl border border-borderSubtle p-6 space-y-4"></div>
+
+            <div class="max-w-lg mx-auto grid sm:grid-cols-2 gap-3">
+              <a id="order-receipt-wa-barber-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition-colors text-center flex items-center justify-center gap-2 shadow-sm">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/></svg>
+                <span id="order-receipt-wa-barber-label">Enviar al barbero</span>
+              </a>
+              <a id="order-receipt-wa-client-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-navy text-white text-xs sm:text-sm font-semibold hover:bg-royal transition-colors text-center flex items-center justify-center gap-2 shadow-sm">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 0 1 .778-.332 48.294 48.294 0 0 0 5.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z"/></svg>
+                <span id="order-receipt-wa-client-label">Guardar en mi WhatsApp</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <button type="button" onclick="printOrderReceipt()" class="px-5 py-2.5 rounded-xl bg-white border border-borderSubtle text-navy text-sm font-semibold hover:border-royal transition-colors">
+                Imprimir / Guardar PDF
+              </button>
+              <button type="button" onclick="resetOrderFlow()" class="px-5 py-2.5 rounded-xl bg-navySoft text-white text-sm font-semibold hover:bg-royal transition-colors">
+                Hacer otro pedido
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. AGENDAR CITA (4 PASOS) -->
+    <!-- AGENDAR CITA -->
     <section id="agendar" class="bg-white py-14 md:py-20 border-b border-borderSubtle">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="text-center max-w-2xl mx-auto mb-10">
           <p class="text-xs font-bold uppercase tracking-widest text-royal mb-2">Reservación en línea</p>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy">Agenda tu cita</h2>
-          <p class="text-sm text-steel mt-2">Turnos continuos cada hora de 12:00 a 20:00 hrs (Lun a Sáb). Los horarios ya pasados de hoy se ocultan automáticamente.</p>
+          <p class="text-sm text-steel mt-2">Elige tu servicio, selecciona la fecha y aparta tu lugar en unos pasos.</p>
         </div>
 
-        <!-- Indicador de 4 pasos -->
         <div class="mb-8 max-w-2xl mx-auto">
           <div class="grid grid-cols-4 gap-2 text-center">
             <button type="button" onclick="tryJumpToStep(1)" id="step-ind-1" class="group">
@@ -286,10 +379,9 @@
           </div>
         </div>
 
-        <!-- Tarjeta del asistente -->
         <div class="bg-iceBg rounded-3xl border border-borderSubtle p-5 sm:p-8 shadow-sm">
 
-          <!-- PASO 1: Servicio y barbero -->
+          <!-- PASO 1 -->
           <div id="booking-step-1" class="space-y-7">
             <div>
               <h3 class="font-bold text-base sm:text-lg text-navy mb-3">1. Selecciona un servicio</h3>
@@ -307,7 +399,7 @@
             </div>
           </div>
 
-          <!-- PASO 2: Calendario mensual -->
+          <!-- PASO 2 -->
           <div id="booking-step-2" class="hidden space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -335,15 +427,14 @@
                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-white border border-borderSubtle"></span> Con turnos</span>
                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-navy"></span> Seleccionado</span>
                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-50 border border-amber-300"></span> Sin turnos</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-dangerBg border border-red-200"></span> Bloqueado</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 border border-slate-300"></span> Cerrado / pasado</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-dangerBg border border-red-200"></span> Cerrado</span>
               </div>
             </div>
 
             <div id="step2-day-notice" class="hidden max-w-lg mx-auto p-4 rounded-2xl bg-iceSoft border border-royal/30 text-sm text-navy flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div id="step2-day-notice-text"></div>
               <button type="button" onclick="jumpToNextAvailableDate()" class="px-4 py-2 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-royal transition-colors shrink-0">
-                Ir al próximo día disponible
+                Ver próximo día disponible
               </button>
             </div>
 
@@ -358,25 +449,16 @@
             </div>
           </div>
 
-          <!-- PASO 3: Horarios disponibles -->
+          <!-- PASO 3 -->
           <div id="booking-step-3" class="hidden space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-borderSubtle">
               <div>
-                <h3 class="font-bold text-base sm:text-lg text-navy">Elige tu horario disponible</h3>
+                <h3 class="font-bold text-base sm:text-lg text-navy">Elige tu horario</h3>
                 <p id="step3-date-label" class="text-sm font-semibold text-royal mt-0.5"></p>
               </div>
               <div class="text-xs text-navy bg-white px-3 py-2 rounded-xl border border-borderSubtle font-medium">
                 <span id="step3-clock-info">Hora local: --:--</span>
               </div>
-            </div>
-
-            <!-- Barra informativa de horarios ocultados + switch opcional -->
-            <div id="step3-past-bar" class="hidden flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-white border border-borderSubtle text-xs text-steel">
-              <span id="step3-past-count-text"></span>
-              <label class="inline-flex items-center gap-2 font-semibold text-navy cursor-pointer shrink-0">
-                <input type="checkbox" id="toggle-show-past" onchange="renderTimeSlots()" class="rounded border-borderSubtle text-royal focus:ring-royal">
-                Mostrar horarios ya pasados (bloqueados)
-              </label>
             </div>
 
             <div id="step3-empty-notice" class="hidden p-5 rounded-2xl bg-dangerBg border border-red-200 text-sm text-danger space-y-3">
@@ -386,7 +468,7 @@
               </button>
             </div>
 
-            <div id="time-slots-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-4 gap-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+            <div id="time-slots-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
 
             <div class="flex items-center justify-between pt-4 border-t border-borderSubtle">
               <button type="button" onclick="goToStep(2)" class="px-5 py-2.5 rounded-xl bg-white border border-borderSubtle text-navy text-sm font-medium hover:border-royal transition-colors">
@@ -399,17 +481,17 @@
             </div>
           </div>
 
-          <!-- PASO 4: Datos del cliente, transferencia y resumen -->
+          <!-- PASO 4: SOLO TRANSFERENCIA -->
           <div id="booking-step-4" class="hidden space-y-6">
             <div class="grid md:grid-cols-12 gap-8">
               <div class="md:col-span-7 space-y-4">
-                <h3 class="font-bold text-base sm:text-lg text-navy">Tus datos</h3>
+                <h3 class="font-bold text-base sm:text-lg text-navy">Tus datos y transferencia</h3>
                 <div>
                   <label for="client-name" class="block text-xs font-semibold text-navy mb-1.5">Nombre completo *</label>
                   <input type="text" id="client-name" placeholder="Ej. Carlos Mendoza" class="w-full px-4 py-2.5 rounded-xl border border-borderSubtle bg-white text-sm focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal">
                 </div>
                 <div>
-                  <label for="client-phone" class="block text-xs font-semibold text-navy mb-1.5">WhatsApp del cliente (10 dígitos) *</label>
+                  <label for="client-phone" class="block text-xs font-semibold text-navy mb-1.5">WhatsApp (10 dígitos) *</label>
                   <input type="tel" id="client-phone" maxlength="10" placeholder="Ej. 5512345678" class="w-full px-4 py-2.5 rounded-xl border border-borderSubtle bg-white text-sm focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal">
                 </div>
                 <div>
@@ -417,42 +499,21 @@
                   <textarea id="client-notes" rows="2" placeholder="Ej. Fade medio con navaja, barba perfilada natural..." class="w-full px-4 py-2.5 rounded-xl border border-borderSubtle bg-white text-sm focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal"></textarea>
                 </div>
 
-                <div>
-                  <span class="block text-xs font-semibold text-navy mb-2">Método de pago del apartado</span>
-                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    <button type="button" onclick="selectPaymentMethod('Transferencia bancaria')" id="pay-method-transfer" class="p-3 rounded-xl border-2 border-navy bg-white text-left transition-all">
-                      <span class="font-bold text-xs text-navy block">Transferencia</span>
-                      <span class="text-[10px] text-royal font-semibold">Recomendado</span>
-                    </button>
-                    <button type="button" onclick="selectPaymentMethod('Tarjeta (demo)')" id="pay-method-card" class="p-3 rounded-xl border border-borderSubtle bg-white text-left hover:border-royal transition-all">
-                      <span class="font-bold text-xs text-navy block">Tarjeta (demo)</span>
-                      <span class="text-[10px] text-steel">Simulación</span>
-                    </button>
-                    <button type="button" onclick="selectPaymentMethod('Mercado Pago (demo)')" id="pay-method-mp" class="p-3 rounded-xl border border-borderSubtle bg-white text-left hover:border-royal transition-all">
-                      <span class="font-bold text-xs text-navy block">Mercado Pago</span>
-                      <span class="text-[10px] text-steel">Demo simulada</span>
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Recuadro de transferencia bancaria -->
                 <div id="transfer-instructions-box" class="p-4 sm:p-5 rounded-2xl bg-iceSoft border-2 border-royal/30 space-y-3">
                   <div class="flex items-start gap-2.5">
                     <svg class="w-5 h-5 text-royal shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg>
                     <div class="text-xs sm:text-sm text-navy leading-relaxed">
-                      <strong class="block font-bold text-navy">Instrucciones para confirmar tu cita por transferencia</strong>
-                      <span id="step4-transfer-required-msg">Para confirmar tu cita, envía tu comprobante de transferencia junto con el comprobante de tu cita reservada al WhatsApp del barbero: <strong>56 5887 3798</strong>.</span>
+                      <strong class="block font-bold text-navy">Apartado mediante transferencia bancaria</strong>
+                      <span id="step4-transfer-required-msg">Para confirmar tu cita, envía tu comprobante de transferencia junto con el folio de tu cita al WhatsApp del barbero.</span>
                     </div>
                   </div>
-                  <div id="step4-bank-details" class="bg-white rounded-xl border border-borderSubtle p-3.5 text-xs space-y-2">
-                    <!-- Dinámico -->
-                  </div>
+                  <div id="step4-bank-details" class="bg-white rounded-xl border border-borderSubtle p-3.5 text-xs space-y-2"></div>
                 </div>
 
                 <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-borderSubtle cursor-pointer">
                   <input type="checkbox" id="accept-policy" class="mt-0.5 rounded border-borderSubtle text-royal focus:ring-royal">
                   <span class="text-xs text-steel leading-relaxed">
-                    Acepto la política de reservación: <strong class="text-navy">15 min de tolerancia</strong>, cancelación con al menos <strong class="text-navy">4 horas de anticipación</strong> y enviar mi comprobante de transferencia junto con mi comprobante de cita al WhatsApp del barbero.
+                    Acepto la política de reservación: <strong class="text-navy">15 min de tolerancia</strong>, cancelación con al menos <strong class="text-navy">4 horas de anticipación</strong> y enviar mi comprobante de transferencia junto con el folio de mi cita al WhatsApp del barbero.
                   </span>
                 </label>
               </div>
@@ -477,37 +538,33 @@
             </div>
           </div>
 
-          <!-- Comprobante de éxito -->
+          <!-- Comprobante de cita -->
           <div id="booking-receipt" class="hidden space-y-6">
             <div class="text-center max-w-md mx-auto">
               <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto mb-3">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
               </div>
               <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy">¡Cita reservada!</h3>
-              <p class="text-sm text-steel mt-1">Tu horario ya quedó apartado en el calendario.</p>
+              <p class="text-sm text-steel mt-1">Tu horario ya quedó apartado.</p>
             </div>
 
-            <!-- Aviso obligatorio de transferencia en comprobante -->
-            <div id="receipt-transfer-alert" class="max-w-lg mx-auto p-4 rounded-2xl bg-iceSoft border-2 border-royal/40 text-xs sm:text-sm text-navy leading-relaxed">
-              <!-- Dinámico -->
-            </div>
+            <div id="receipt-transfer-alert" class="max-w-lg mx-auto p-4 rounded-2xl bg-iceSoft border-2 border-royal/40 text-xs sm:text-sm text-navy leading-relaxed"></div>
 
             <div id="receipt-card" class="max-w-lg mx-auto bg-white rounded-2xl border border-borderSubtle p-6 space-y-4"></div>
 
-            <!-- Dos botones de WhatsApp: Barbero y Cliente -->
             <div class="max-w-lg mx-auto grid sm:grid-cols-2 gap-3">
               <a id="receipt-wa-barber-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition-colors text-center flex items-center justify-center gap-2 shadow-sm">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/></svg>
-                <span id="receipt-wa-barber-label">Enviar al barbero (5658873798)</span>
+                <span id="receipt-wa-barber-label">Enviar al barbero</span>
               </a>
               <a id="receipt-wa-client-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-navy text-white text-xs sm:text-sm font-semibold hover:bg-royal transition-colors text-center flex items-center justify-center gap-2 shadow-sm">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 0 1 .778-.332 48.294 48.294 0 0 0 5.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z"/></svg>
-                <span id="receipt-wa-client-label">Enviar al cliente</span>
+                <span id="receipt-wa-client-label">Guardar en mi WhatsApp</span>
               </a>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-              <button type="button" onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-white border border-borderSubtle text-navy text-sm font-semibold hover:border-royal transition-colors">
+              <button type="button" onclick="printAppointmentReceipt()" class="px-5 py-2.5 rounded-xl bg-white border border-borderSubtle text-navy text-sm font-semibold hover:border-royal transition-colors">
                 Imprimir / Guardar PDF
               </button>
               <button type="button" onclick="resetBookingFlow()" class="px-5 py-2.5 rounded-xl bg-navySoft text-white text-sm font-semibold hover:bg-royal transition-colors">
@@ -520,19 +577,19 @@
       </div>
     </section>
 
-    <!-- 5. MIS CITAS -->
+    <!-- MIS RESERVAS (CITAS Y PEDIDOS) -->
     <section id="mis-citas" class="bg-iceBg py-14 md:py-20 border-b border-borderSubtle">
       <div class="max-w-4xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-8">
           <p class="text-xs font-bold uppercase tracking-widest text-royal mb-2">Consulta</p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy">Mis citas</h2>
-          <p class="text-sm text-steel mt-2">Ingresa tu folio o número de WhatsApp (10 dígitos) para revisar, enviar comprobante o cancelar tu cita.</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy">Mis citas y pedidos</h2>
+          <p class="text-sm text-steel mt-2">Ingresa tu folio o número de WhatsApp (10 dígitos) para consultar, enviar comprobante o cancelar tu reserva.</p>
         </div>
 
         <form onsubmit="searchAppointments(event)" class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto mb-8">
-          <input type="text" id="lookup-query" placeholder="Folio o teléfono (ej. NE-2026-4821)" class="flex-1 px-4 py-3 rounded-xl border border-borderSubtle bg-white text-sm focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal">
+          <input type="text" id="lookup-query" placeholder="Folio o teléfono (ej. NE-2026-4821 o 5512345678)" class="flex-1 px-4 py-3 rounded-xl border border-borderSubtle bg-white text-sm focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal">
           <button type="submit" class="px-6 py-3 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-royal transition-colors shrink-0">
-            Buscar cita
+            Buscar
           </button>
         </form>
 
@@ -540,21 +597,20 @@
       </div>
     </section>
 
-    <!-- 6. HORARIOS, DÍAS SIN SERVICIO, TRANSFERENCIA Y POLÍTICAS -->
+    <!-- HORARIOS, DÍAS SIN SERVICIO, TRANSFERENCIA Y POLÍTICAS -->
     <section id="horarios" class="bg-white py-14 md:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-royal mb-2">Información en tiempo real</p>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy">Horarios, cierres y pagos</h2>
+            <p class="text-xs font-bold uppercase tracking-widest text-royal mb-2">Información general</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy">Horarios, ubicación y pagos</h2>
           </div>
           <div id="schedule-live-pill" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-iceBg border border-borderSubtle text-xs font-semibold text-navy">
-            Cargando estado...
+            Consultando estado...
           </div>
         </div>
 
         <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Tabla semanal dinámica -->
           <div class="bg-iceBg rounded-2xl border border-borderSubtle p-6">
             <div class="flex items-center justify-between mb-4">
               <h3 class="font-bold text-base text-navy">Horario semanal</h3>
@@ -563,13 +619,11 @@
             <div id="public-schedule-table" class="space-y-2.5 text-sm"></div>
           </div>
 
-          <!-- Próximos días bloqueados -->
           <div class="bg-iceBg rounded-2xl border border-borderSubtle p-6">
             <h3 class="font-bold text-base text-navy mb-4">Próximos días sin servicio</h3>
             <div id="public-blocks-list" class="space-y-3 text-sm"></div>
           </div>
 
-          <!-- Datos para transferencia y WhatsApp -->
           <div class="bg-navy text-white rounded-2xl border border-navyMid p-6 flex flex-col justify-between gap-5">
             <div class="space-y-3">
               <h3 class="font-bold text-base text-white">Datos para transferencia</h3>
@@ -582,10 +636,9 @@
             </div>
           </div>
 
-          <!-- Políticas -->
           <div class="bg-iceBg rounded-2xl border border-borderSubtle p-6 flex flex-col justify-between gap-5">
             <div>
-              <h3 class="font-bold text-base text-navy mb-3">Políticas de reservación</h3>
+              <h3 class="font-bold text-base text-navy mb-3">Políticas</h3>
               <ul class="space-y-2.5 text-xs sm:text-sm text-steel">
                 <li class="flex items-start gap-2">
                   <span class="w-1.5 h-1.5 rounded-full bg-royal mt-2 shrink-0"></span>
@@ -601,12 +654,12 @@
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="w-1.5 h-1.5 rounded-full bg-royal mt-2 shrink-0"></span>
-                  <span>Cancelaciones o cambios con al menos <strong class="text-navy">4 horas</strong> de anticipación.</span>
+                  <span>Para entregar productos apartados es obligatorio enviar comprobante de pago.</span>
                 </li>
               </ul>
             </div>
             <div class="pt-4 border-t border-borderSubtle">
-              <a href="https://maps.google.com/?q=Toluca,Estado+de+Mexico" target="_blank" rel="noopener noreferrer" class="inline-flex w-full justify-center px-3.5 py-2.5 rounded-xl bg-white border border-borderSubtle text-xs font-semibold text-navy hover:border-royal">Ver ubicación en mapa</a>
+              <a href="https://maps.app.goo.gl/w5SVrjUpcm2HcWsq6" target="_blank" rel="noopener noreferrer" class="inline-flex w-full justify-center px-3.5 py-2.5 rounded-xl bg-white border border-borderSubtle text-xs font-semibold text-navy hover:border-royal">Barbería de César — Ver ubicación</a>
             </div>
           </div>
         </div>
@@ -614,49 +667,49 @@
     </section>
   </main>
 
-  <!-- Área visible solo al imprimir comprobante -->
   <div id="print-area" class="hidden max-w-lg mx-auto p-6 my-8 bg-white rounded-xl"></div>
 
-  <!-- Pie de página -->
-  <footer class="border-t border-borderSubtle bg-navy text-slate-300 py-8 no-print">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-      <p><strong class="text-white font-serif text-sm">Navaja &amp; Estilo</strong> · Barbero César · PIN de panel barbero (demo): <code class="bg-navyMid px-1.5 py-0.5 rounded border border-white/15 text-sky-300">1234</code>.</p>
-      <p id="storage-status-note" class="text-sky-200">Conectando...</p>
+  <footer class="border-t border-navyMid bg-navy text-slate-400 py-7 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3 text-xs">
+      <p><strong class="text-white font-serif text-sm">Navaja &amp; Estilo</strong> · Atención con cita previa</p>
+      <button type="button" onclick="openAdminModal()" aria-label="Acceso" class="p-1.5 text-slate-500/35 hover:text-slate-400 transition-colors focus:outline-none">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/>
+        </svg>
+      </button>
     </div>
   </footer>
 
-  <!-- MODAL: PANEL BARBERO -->
+  <!-- MODAL PANEL DE ADMINISTRACIÓN -->
   <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-navy/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 no-print">
     <div class="bg-white rounded-2xl border border-borderSubtle shadow-2xl w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-navyMid flex items-center justify-between bg-navy text-white shrink-0">
         <div>
           <h3 class="font-serif font-bold text-xl text-white">Panel barbero</h3>
-          <p class="text-xs text-slate-300">Citas, inventario de productos, servicios, barberos, bloqueos, horarios y transferencia</p>
+          <p class="text-xs text-slate-300">Citas, pedidos, inventario, catálogo, bloqueos y horarios</p>
         </div>
         <button type="button" onclick="closeAdminModal()" class="p-2 rounded-lg hover:bg-navyMid text-white" aria-label="Cerrar panel">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <!-- Pantalla de PIN -->
       <div id="admin-pin-view" class="p-8 max-w-sm mx-auto text-center space-y-4 my-auto">
         <div class="w-12 h-12 rounded-2xl bg-navy text-white flex items-center justify-center mx-auto">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
         </div>
-        <h4 class="font-bold text-lg text-navy">Acceso administrativo</h4>
+        <h4 class="font-bold text-lg text-navy">Acceso restringido</h4>
         <form onsubmit="verifyAdminPin(event)" class="space-y-3">
-          <input type="password" id="admin-pin-input" maxlength="8" placeholder="PIN (1234)" class="w-full text-center tracking-widest text-lg px-4 py-3 rounded-xl border border-borderSubtle focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal">
+          <input type="password" id="admin-pin-input" maxlength="8" placeholder="PIN de acceso" autocomplete="off" class="w-full text-center tracking-widest text-lg px-4 py-3 rounded-xl border border-borderSubtle focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal">
           <button type="submit" class="w-full py-3 rounded-xl bg-navy text-white font-semibold text-sm hover:bg-royal transition-colors">
-            Entrar al panel
+            Entrar
           </button>
         </form>
-        <p class="text-xs text-steel">PIN de demostración: <strong class="text-navy">1234</strong></p>
       </div>
 
-      <!-- Dashboard -->
       <div id="admin-dashboard-view" class="hidden flex-1 flex flex-col overflow-hidden">
         <div class="flex items-center gap-1 px-4 pt-3 border-b border-borderSubtle overflow-x-auto bg-white shrink-0">
           <button type="button" onclick="switchAdminTab('citas')" id="tab-btn-citas" class="px-4 py-2.5 text-sm font-semibold border-b-2 border-navy text-navy whitespace-nowrap">Citas</button>
+          <button type="button" onclick="switchAdminTab('pedidos')" id="tab-btn-pedidos" class="px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-steel hover:text-navy whitespace-nowrap">Pedidos</button>
           <button type="button" onclick="switchAdminTab('productos')" id="tab-btn-productos" class="px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-steel hover:text-navy whitespace-nowrap">Productos e inventario</button>
           <button type="button" onclick="switchAdminTab('catalogo')" id="tab-btn-catalogo" class="px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-steel hover:text-navy whitespace-nowrap">Servicios y barberos</button>
           <button type="button" onclick="switchAdminTab('bloqueos')" id="tab-btn-bloqueos" class="px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-steel hover:text-navy whitespace-nowrap">Bloqueos</button>
@@ -665,12 +718,13 @@
 
         <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-iceBg space-y-6">
 
-          <!-- TAB 1: CITAS -->
+          <!-- TAB CITAS -->
           <div id="admin-tab-citas" class="space-y-5">
             <div id="admin-stats-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
             <div class="flex flex-wrap gap-2">
               <button type="button" onclick="setAdminApptFilter('todas')" data-filter="todas" class="appt-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white">Todas</button>
-              <button type="button" onclick="setAdminApptFilter('pendientes')" data-filter="pendientes" class="appt-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-borderSubtle text-steel">Pendientes comprobante</button>
+              <button type="button" onclick="setAdminApptFilter('pendientes')" data-filter="pendientes" class="appt-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-borderSubtle text-steel">Pendientes</button>
+              <button type="button" onclick="setAdminApptFilter('confirmadas')" data-filter="confirmadas" class="appt-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-borderSubtle text-steel">Confirmadas</button>
               <button type="button" onclick="setAdminApptFilter('proximas')" data-filter="proximas" class="appt-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-borderSubtle text-steel">Próximas</button>
               <button type="button" onclick="setAdminApptFilter('completadas')" data-filter="completadas" class="appt-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-borderSubtle text-steel">Completadas</button>
               <button type="button" onclick="setAdminApptFilter('canceladas')" data-filter="canceladas" class="appt-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-borderSubtle text-steel">Canceladas</button>
@@ -678,7 +732,20 @@
             <div id="admin-appointments-list" class="space-y-3"></div>
           </div>
 
-          <!-- TAB 2: PRODUCTOS E INVENTARIO -->
+          <!-- TAB PEDIDOS DE PRODUCTOS -->
+          <div id="admin-tab-pedidos" class="hidden space-y-5">
+            <div id="admin-order-stats-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setAdminOrderFilter('todos')" data-order-filter="todos" class="order-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white">Todos</button>
+              <button type="button" onclick="setAdminOrderFilter('pendientes')" data-order-filter="pendientes" class="order-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-borderSubtle text-steel">Pendientes comprobante</button>
+              <button type="button" onclick="setAdminOrderFilter('confirmados')" data-order-filter="confirmados" class="order-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-borderSubtle text-steel">Confirmados</button>
+              <button type="button" onclick="setAdminOrderFilter('entregados')" data-order-filter="entregados" class="order-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-borderSubtle text-steel">Entregados</button>
+              <button type="button" onclick="setAdminOrderFilter('cancelados')" data-order-filter="cancelados" class="order-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-borderSubtle text-steel">Cancelados</button>
+            </div>
+            <div id="admin-orders-list" class="space-y-3"></div>
+          </div>
+
+          <!-- TAB PRODUCTOS E INVENTARIO -->
           <div id="admin-tab-productos" class="hidden space-y-5">
             <div id="admin-product-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
 
@@ -708,7 +775,7 @@
             <div id="admin-products-list" class="space-y-3"></div>
           </div>
 
-          <!-- TAB 3: SERVICIOS Y BARBEROS -->
+          <!-- TAB SERVICIOS Y BARBEROS -->
           <div id="admin-tab-catalogo" class="hidden space-y-6">
             <div class="grid lg:grid-cols-12 gap-6">
               <div class="lg:col-span-9 space-y-4">
@@ -747,7 +814,7 @@
             </div>
           </div>
 
-          <!-- TAB 4: BLOQUEOS -->
+          <!-- TAB BLOQUEOS -->
           <div id="admin-tab-bloqueos" class="hidden space-y-6">
             <div class="grid md:grid-cols-2 gap-5">
               <form onsubmit="addFullDayBlock(event)" class="bg-white p-5 rounded-xl border border-borderSubtle space-y-3">
@@ -778,7 +845,7 @@
             </div>
           </div>
 
-          <!-- TAB 5: HORARIOS, TRANSFERENCIA Y AVISO -->
+          <!-- TAB HORARIOS, TRANSFERENCIA Y AVISO -->
           <div id="admin-tab-horarios" class="hidden space-y-5">
             <div class="bg-white p-5 rounded-xl border border-borderSubtle space-y-3">
               <h4 class="font-bold text-sm text-navy">Banner superior de aviso</h4>
@@ -806,12 +873,12 @@
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-navy mb-1">CLABE / No. de cuenta</label>
-                  <input type="text" id="cfg-clabe" placeholder="Opcional (18 dígitos)" class="w-full px-3 py-2 rounded-lg border border-borderSubtle text-sm">
+                  <input type="text" id="cfg-clabe" placeholder="18 dígitos" class="w-full px-3 py-2 rounded-lg border border-borderSubtle text-sm">
                 </div>
               </div>
               <div>
                 <label class="block text-xs font-semibold text-navy mb-1">Nota de concepto para el cliente</label>
-                <input type="text" id="cfg-transfer-note" placeholder="En concepto coloca tu nombre y folio de cita." class="w-full px-3 py-2 rounded-lg border border-borderSubtle text-sm">
+                <input type="text" id="cfg-transfer-note" placeholder="En concepto coloca tu nombre y folio." class="w-full px-3 py-2 rounded-lg border border-borderSubtle text-sm">
               </div>
             </div>
 
@@ -861,14 +928,11 @@
     </div>
   </div>
 
-  <!-- Toasts -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-  <script type="module">
+<script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Configuración exacta de Firebase de "navaja-y-estilo-d6015"
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyAq3tHh_UYoNK9HrVt9HP7DiGVmfLxps2U",
       authDomain: "navaja-y-estilo-d6015.firebaseapp.com",
@@ -879,13 +943,12 @@
     };
 
     const STORAGE_KEY = 'navaja_estilo_state_v3';
+    const CART_STORAGE_KEY = 'navaja_estilo_cart_v3';
+    const ADMIN_PIN = '1234';
     const DAY_NAMES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
     const DAY_NAMES_CAP = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
     const MONTH_NAMES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
-    // =========================================================================
-    // 1. UTILIDADES DE SEGURIDAD, WHATSAPP Y FECHA/HORA 100% LOCALES
-    // =========================================================================
     function escapeHtml(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -944,9 +1007,37 @@
       return `$${Number(n || 0).toLocaleString('es-MX')} MXN`;
     }
 
-    // =========================================================================
-    // 2. ILUSTRACIONES EDITORIALES SVG EN DATA URI (SIN URLS EXTERNAS)
-    // =========================================================================
+    function getStatusStyle(status) {
+      if (status === 'Pendiente de comprobante') {
+        return {
+          card: 'border-l-4 border-l-amber-500 border-amber-200 bg-amber-50/40',
+          badge: 'bg-amber-100 text-amber-900 border border-amber-300'
+        };
+      }
+      if (status === 'Confirmada' || status === 'Confirmado' || status === 'Apartado pagado') {
+        return {
+          card: 'border-l-4 border-l-emerald-600 border-emerald-200 bg-emerald-50/40',
+          badge: 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+        };
+      }
+      if (status === 'Completada' || status === 'Entregado') {
+        return {
+          card: 'border-l-4 border-l-royal border-blue-200 bg-iceSoft/70',
+          badge: 'bg-blue-100 text-blue-900 border border-blue-300'
+        };
+      }
+      if (status === 'Cancelada' || status === 'Cancelado') {
+        return {
+          card: 'border-l-4 border-l-danger border-red-200 bg-dangerBg/50',
+          badge: 'bg-dangerBg text-danger border border-red-200'
+        };
+      }
+      return {
+        card: 'border-l-4 border-l-slate-400 border-borderSubtle bg-white',
+        badge: 'bg-slate-100 text-slate-700 border border-slate-300'
+      };
+    }
+
     function svgToDataUri(svg) {
       return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
     }
@@ -1061,7 +1152,6 @@
       return (p && p.image && p.image.trim()) ? p.image.trim() : getEditorialArtwork('product', `${p?.sku || ''} ${p?.name || ''}`);
     }
 
-    // Comprime imágenes subidas a JPEG max 360px calidad 0.62 para no saturar Firestore
     function compressImageToDataUrl(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1118,13 +1208,10 @@
       }
     };
 
-    // =========================================================================
-    // 3. ESTADO INICIAL v3 (BARBERO ÚNICO CÉSAR, 12:00 A 20:00, CADA 60 MIN)
-    // =========================================================================
     function findNextBusinessDate(fromDateStr, offsetDays = 1) {
       let cur = addLocalDays(fromDateStr, offsetDays);
       for (let i = 0; i < 14; i++) {
-        if (parseLocalDate(cur).getDay() !== 0) return cur; // Saltar domingo
+        if (parseLocalDate(cur).getDay() !== 0) return cur;
         cur = addLocalDays(cur, 1);
       }
       return cur;
@@ -1132,31 +1219,29 @@
 
     function createInitialState() {
       const todayStr = toLocalDateStr(new Date());
-      const seedDate1 = findNextBusinessDate(todayStr, 2);
-      const seedDate2 = findNextBusinessDate(seedDate1, 1);
       const blockDate = findNextBusinessDate(todayStr, 8);
 
       return {
         config: {
-          bannerActive: true,
-          bannerText: 'Atiende César · Turnos por hora de 12:00 a 20:00 hrs (Lun a Sáb). Aparta con transferencia y envía tus comprobantes al 56 5887 3798.',
+          bannerActive: false,
+          bannerText: '',
           bufferMinutes: 0,
           minAnticipacionMin: 15,
           slotStepMinutes: 60,
           depositPercent: 50,
           whatsappNumber: '5658873798',
-          bankName: 'Por configurar en Panel barbero',
+          bankName: '',
           accountHolder: 'César',
           clabe: '',
-          transferNote: 'En concepto coloca tu nombre y folio de cita.',
+          transferNote: 'En concepto coloca tu nombre y folio.',
           schedule: {
-            0: { open: false, start: '12:00', end: '20:00', breakStart: '', breakEnd: '' }, // Domingo cerrado
-            1: { open: true,  start: '12:00', end: '20:00', breakStart: '', breakEnd: '' }, // Lunes
-            2: { open: true,  start: '12:00', end: '20:00', breakStart: '', breakEnd: '' }, // Martes
-            3: { open: true,  start: '12:00', end: '20:00', breakStart: '', breakEnd: '' }, // Miércoles
-            4: { open: true,  start: '12:00', end: '20:00', breakStart: '', breakEnd: '' }, // Jueves
-            5: { open: true,  start: '12:00', end: '20:00', breakStart: '', breakEnd: '' }, // Viernes
-            6: { open: true,  start: '12:00', end: '20:00', breakStart: '', breakEnd: '' }  // Sábado
+            0: { open: false, start: '12:00', end: '20:00', breakStart: '', breakEnd: '' },
+            1: { open: true,  start: '12:00', end: '20:00', breakStart: '', breakEnd: '' },
+            2: { open: true,  start: '12:00', end: '20:00', breakStart: '', breakEnd: '' },
+            3: { open: true,  start: '12:00', end: '20:00', breakStart: '', breakEnd: '' },
+            4: { open: true,  start: '12:00', end: '20:00', breakStart: '', breakEnd: '' },
+            5: { open: true,  start: '12:00', end: '20:00', breakStart: '', breakEnd: '' },
+            6: { open: true,  start: '12:00', end: '20:00', breakStart: '', breakEnd: '' }
           }
         },
         services: [
@@ -1180,30 +1265,13 @@
         blocks: [
           { id: 'blk_seed_1', type: 'full', date: blockDate, reason: 'Día festivo — Sin servicio' }
         ],
-        appointments: [
-          {
-            id: 'a_seed_1', folio: 'NE-2026-4821',
-            serviceId: 's4', serviceName: 'Combo Corte + Barba', duration: 60,
-            barberId: 'b1', barberName: 'César',
-            date: seedDate1, time: '13:00',
-            clientName: 'Luis Hernández', clientPhone: '5512345678', notes: 'Fade bajo natural',
-            total: 320, deposit: 160, balance: 160,
-            paymentMethod: 'Transferencia bancaria', status: 'Apartado pagado'
-          },
-          {
-            id: 'a_seed_2', folio: 'NE-2026-5104',
-            serviceId: 's2', serviceName: 'Fade / Degradado', duration: 60,
-            barberId: 'b1', barberName: 'César',
-            date: seedDate2, time: '16:00',
-            clientName: 'Andrés Morales', clientPhone: '7229876543', notes: 'Degradado medio',
-            total: 220, deposit: 110, balance: 110,
-            paymentMethod: 'Transferencia bancaria', status: 'Pendiente de comprobante'
-          }
-        ]
+        appointments: [],
+        orders: []
       };
     }
 
     let appState = createInitialState();
+    let cart = [];
     let booking = {
       step: 1,
       serviceId: 's1',
@@ -1212,15 +1280,14 @@
       time: '',
       assignedBarberId: 'b1',
       assignedBarberName: 'César',
-      paymentMethod: 'Transferencia bancaria',
       autoSelectedDate: false
     };
     let calDate = new Date();
     let adminApptFilter = 'todas';
+    let adminOrderFilter = 'todos';
+    let lastAppointmentPrintHtml = '';
+    let lastOrderPrintHtml = '';
 
-    // =========================================================================
-    // 4. PERSISTENCIA EN TIEMPO REAL (FIREBASE FIRESTORE estado_principal_v3)
-    // =========================================================================
     let db = null;
     let stateDocRef = null;
     let useFirebase = false;
@@ -1234,6 +1301,7 @@
       if (!Array.isArray(parsed.barbers) || !parsed.barbers.length) parsed.barbers = def.barbers;
       if (!Array.isArray(parsed.blocks)) parsed.blocks = [];
       if (!Array.isArray(parsed.appointments)) parsed.appointments = [];
+      if (!Array.isArray(parsed.orders)) parsed.orders = [];
       return parsed;
     }
 
@@ -1245,25 +1313,33 @@
           if (normalized) appState = normalized;
         }
       } catch (e) { /* ignore */ }
+      try {
+        const rawCart = localStorage.getItem(CART_STORAGE_KEY);
+        if (rawCart) {
+          const parsedCart = JSON.parse(rawCart);
+          if (Array.isArray(parsedCart)) cart = parsedCart;
+        }
+      } catch (e) { /* ignore */ }
     }
 
     function saveLocal() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) { /* ignore */ }
     }
 
+    function saveCartLocal() {
+      try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch (e) { /* ignore */ }
+    }
+
     async function persistState() {
       saveLocal();
-      const statusEl = document.getElementById('storage-status-note');
       let syncedOk = true;
       if (useFirebase && stateDocRef) {
         try {
           await setDoc(stateDocRef, { data: JSON.stringify(appState), updatedAt: Date.now() });
-          statusEl.textContent = 'Sincronizado en tiempo real con Firebase Firestore (v3).';
         } catch (err) {
           syncedOk = false;
           console.error('Error al guardar en Firestore:', err);
-          statusEl.textContent = 'Error al guardar en Firestore (respaldo local activo).';
-          showToast('No se pudo sincronizar con la nube. Revisa las reglas de Firestore.', 'error');
+          showToast('Hubo un problema al sincronizar los cambios.', 'error');
         }
       }
       renderAll();
@@ -1272,9 +1348,7 @@
 
     async function initStorage() {
       loadLocal();
-      const statusEl = document.getElementById('storage-status-note');
       try {
-        statusEl.textContent = 'Conectando con Firebase Firestore...';
         const app = initializeApp(FIREBASE_CONFIG);
         db = getFirestore(app);
         stateDocRef = doc(db, 'navaja_estilo', 'estado_principal_v3');
@@ -1291,23 +1365,19 @@
                 ensureValidBookingDate();
                 renderAll();
               }
-              statusEl.textContent = 'Sincronizado en tiempo real con Firebase Firestore (v3).';
             } catch (e) {
-              console.error('Error leyendo estado_principal_v3:', e);
+              console.error('Error leyendo datos:', e);
             }
           } else {
-            const ok = await persistState();
-            if (ok) statusEl.textContent = 'Sincronizado en tiempo real con Firebase Firestore (v3).';
+            await persistState();
           }
         }, (err) => {
           console.error('Error en escucha de Firestore:', err);
           useFirebase = false;
-          statusEl.textContent = 'Sin conexión a Firestore (usando respaldo local v3).';
         });
       } catch (e) {
         console.error('Error inicializando Firebase:', e);
         useFirebase = false;
-        statusEl.textContent = 'Respaldo local activo en este navegador (v3).';
       }
 
       syncBarberSelection();
@@ -1325,9 +1395,6 @@
       }
     }
 
-    // =========================================================================
-    // 5. ESTADO EN VIVO Y MOTOR DE HORARIOS (100% HORA LOCAL)
-    // =========================================================================
     function findNextOpening(fromDateStr, config, blocks) {
       for (let i = 1; i <= 30; i++) {
         const dStr = addLocalDays(fromDateStr, i);
@@ -1432,7 +1499,7 @@
 
     function computeDaySlots(dateStr, serviceDuration, preferredBarberId, now = new Date()) {
       const info = getDayInfo(dateStr);
-      if (info.status !== 'open') return { info, slots: [], availableCount: 0, pastCount: 0, cutoffMin: null, isToday: false };
+      if (info.status !== 'open') return { info, slots: [], availableCount: 0, isToday: false };
 
       const sched = info.sched;
       const openMin = toMinutes(sched.start);
@@ -1452,18 +1519,10 @@
 
       const slots = [];
       let availableCount = 0;
-      let pastCount = 0;
 
       for (let t = openMin; t + serviceDuration <= closeMin; t += step) {
-        if (isToday && t < cutoffMin) {
-          pastCount++;
-          slots.push({ time: fromMinutes(t), startMin: t, status: 'past', barber: null });
-          continue;
-        }
-        if (sched.breakStart && sched.breakEnd && t < toMinutes(sched.breakEnd) && (t + serviceDuration) > toMinutes(sched.breakStart)) {
-          slots.push({ time: fromMinutes(t), startMin: t, status: 'break', barber: null });
-          continue;
-        }
+        if (isToday && t < cutoffMin) continue;
+        if (sched.breakStart && sched.breakEnd && t < toMinutes(sched.breakEnd) && (t + serviceDuration) > toMinutes(sched.breakStart)) continue;
 
         let freeBarber = null;
         for (const b of barbersToCheck) {
@@ -1479,7 +1538,7 @@
           slots.push({ time: fromMinutes(t), startMin: t, status: 'busy', barber: null });
         }
       }
-      return { info, slots, availableCount, pastCount, cutoffMin, isToday };
+      return { info, slots, availableCount, isToday };
     }
 
     function findNextAvailableDate(fromDateStr, serviceDuration, preferredBarberId, now = new Date()) {
@@ -1520,13 +1579,13 @@
       return Math.round(Number(price || 0) * ((Number(appState.config.depositPercent) || 50) / 100));
     }
 
-    window.copyText = function(text, label = 'Copiado al portapapeles') {
+    function copyText(text, label = 'Copiado al portapapeles') {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
       } else {
         fallbackCopy(text, label);
       }
-    };
+    }
 
     function fallbackCopy(text, label) {
       const ta = document.createElement('textarea');
@@ -1539,42 +1598,54 @@
       ta.remove();
     }
 
+    window.copyConfiguredClabe = function() {
+      const clabe = (appState.config.clabe || '').trim();
+      if (clabe) copyText(clabe, 'CLABE copiada');
+    };
+
     function buildTicketMessage(appt, role = 'barber') {
-      const barberPhone = formatPhoneDisplay(appState.config.whatsappNumber);
       const header = role === 'barber'
-        ? `Hola ${appt.barberName}, te comparto los datos de mi cita en Navaja & Estilo.\n*Adjunto mi comprobante de transferencia junto con mi comprobante de cita reservada.*`
-        : `Comprobante de tu cita en *Navaja & Estilo*:\nRecuerda enviar tu comprobante de transferencia junto con este comprobante al WhatsApp del barbero: *${barberPhone}*.`;
+        ? `Hola ${appt.barberName}, confirmo mi cita.`
+        : `Hola ${appt.clientName}, tu cita en Navaja & Estilo está registrada.`;
       return [
         header,
-        '',
         `Folio: ${appt.folio}`,
-        `Estado: ${appt.status}`,
-        `Cliente: ${appt.clientName}`,
-        `Teléfono cliente: ${appt.clientPhone}`,
-        `Servicio: ${appt.serviceName} (${appt.duration} min)`,
+        `Servicio: ${appt.serviceName}`,
         `Barbero: ${appt.barberName}`,
-        `Fecha: ${formatDateHuman(appt.date)}`,
-        `Hora: ${appt.time} hrs`,
-        `Método de pago: ${appt.paymentMethod}`,
-        `Total: ${formatMoney(appt.total)}`,
-        `Apartado a transferir: ${formatMoney(appt.deposit)}`,
-        `Resto en barbería: ${formatMoney(appt.balance)}`,
-        appt.notes ? `Notas: ${appt.notes}` : ''
-      ].filter(Boolean).join('\n');
+        `Fecha: ${appt.date} a las ${appt.time} hrs`,
+        `Apartado: ${formatMoney(appt.deposit)}`
+      ].join('\n');
     }
 
-    // =========================================================================
-    // 6. RENDERIZADO GENERAL
-    // =========================================================================
+    function buildOrderMessage(order, role = 'barber') {
+      const itemsText = (order.items || []).map(i => `${i.qty}x ${i.name}`).join(', ');
+      const header = role === 'barber'
+        ? `Hola César, confirmo mi pedido de productos.`
+        : `Hola ${order.clientName}, tu pedido en Navaja & Estilo está registrado.`;
+      return [
+        header,
+        `Folio: ${order.folio}`,
+        `Productos: ${itemsText}`,
+        `Total: ${formatMoney(order.total)}`,
+        `Adelanto: ${formatMoney(order.deposit)}`,
+        `Resta al entregar: ${formatMoney(order.balance)}`,
+        `Nota: Se requiere comprobante de pago para entregar los productos.`
+      ].join('\n');
+    }
+
     function renderAll() {
       renderLiveStatus();
       renderServicesMarquee();
       renderServicesCatalog();
       renderProductsCatalog();
+      renderCart();
       renderStep1();
       renderCalendar();
       renderTimeSlots();
       renderPublicScheduleAndBlocks();
+      if (!document.getElementById('booking-step-4').classList.contains('hidden')) {
+        renderStep4Summary();
+      }
       if (!document.getElementById('admin-dashboard-view').classList.contains('hidden')) {
         renderAdminPanel();
       }
@@ -1675,12 +1746,21 @@
       }
       grid.innerHTML = active.map(p => {
         const stock = Math.max(0, Number(p.stock) || 0);
+        const inCartEntry = cart.find(c => c.productId === p.id);
+        const inCartQty = inCartEntry ? inCartEntry.qty : 0;
+
         let badge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Disponible · ${stock} en stock</span>`;
         if (stock === 0) badge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-dangerBg text-danger">Agotado</span>`;
         else if (stock <= 3) badge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900">Últimas ${stock} uds</span>`;
 
-        const waMsg = `Hola, me interesa pedir el producto:\nCódigo: ${p.sku}\nProducto: ${p.name}\nPrecio: ${formatMoney(p.price)}`;
-        const waHref = buildWaUrl(appState.config.whatsappNumber, waMsg);
+        const canAddMore = stock > 0 && inCartQty < stock;
+        const btnLabel = stock === 0
+          ? 'Agotado por el momento'
+          : inCartQty >= stock
+            ? `Máximo en carrito (${inCartQty})`
+            : inCartQty > 0
+              ? `Agregar otro (${inCartQty} en carrito)`
+              : 'Agregar al carrito';
 
         return `
           <div class="bg-white rounded-2xl border border-borderSubtle overflow-hidden flex flex-col justify-between hover:border-royal transition-colors">
@@ -1698,15 +1778,295 @@
                 <p class="text-xs text-steel leading-relaxed">${escapeHtml(p.desc || '')}</p>
                 <div class="pt-1">${badge}</div>
               </div>
-              ${stock > 0
-                ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-navy text-white text-xs sm:text-sm font-semibold hover:bg-emerald-700 transition-colors text-center">Pedir por WhatsApp</a>`
-                : `<button type="button" disabled class="w-full py-2.5 rounded-xl bg-slate-200 text-slate-500 text-xs sm:text-sm font-semibold cursor-not-allowed">Agotado por el momento</button>`
+              ${canAddMore
+                ? `<button type="button" onclick="addToCart('${escapeHtml(p.id)}')" class="w-full py-2.5 rounded-xl bg-navy text-white text-xs sm:text-sm font-semibold hover:bg-royal transition-colors">${btnLabel}</button>`
+                : `<button type="button" disabled class="w-full py-2.5 rounded-xl bg-slate-200 text-slate-500 text-xs sm:text-sm font-semibold cursor-not-allowed">${btnLabel}</button>`
               }
             </div>
           </div>
         `;
       }).join('');
     }
+
+    function syncCartWithInventory() {
+      const cleaned = [];
+      for (const item of cart) {
+        const p = appState.products.find(x => x.id === item.productId && x.active);
+        if (!p) continue;
+        const maxStock = Math.max(0, Number(p.stock) || 0);
+        if (maxStock <= 0) continue;
+        cleaned.push({ productId: p.id, qty: Math.min(Math.max(1, Number(item.qty) || 1), maxStock) });
+      }
+      cart = cleaned;
+      saveCartLocal();
+    }
+
+    function renderCart() {
+      syncCartWithInventory();
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+
+      const headerBadge = document.getElementById('header-cart-count');
+      if (totalQty > 0) {
+        headerBadge.textContent = String(totalQty);
+        headerBadge.classList.remove('hidden');
+      } else {
+        headerBadge.classList.add('hidden');
+      }
+      document.getElementById('products-cart-summary-text').textContent = `Carrito (${totalQty})`;
+
+      const receiptEl = document.getElementById('order-receipt');
+      const receiptVisible = !receiptEl.classList.contains('hidden');
+      const emptyEl = document.getElementById('cart-empty-state');
+      const checkoutEl = document.getElementById('cart-checkout-area');
+      const clearBtn = document.getElementById('btn-clear-cart');
+
+      if (cart.length === 0) {
+        checkoutEl.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        emptyEl.classList.toggle('hidden', receiptVisible);
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      receiptEl.classList.add('hidden');
+      checkoutEl.classList.remove('hidden');
+      clearBtn.classList.remove('hidden');
+
+      let totalAmount = 0;
+      document.getElementById('cart-items-list').innerHTML = cart.map(item => {
+        const p = appState.products.find(x => x.id === item.productId);
+        const lineTotal = Number(p.price) * item.qty;
+        totalAmount += lineTotal;
+        const maxStock = Math.max(0, Number(p.stock) || 0);
+
+        return `
+          <div class="flex items-center gap-3 p-3.5 rounded-2xl border border-borderSubtle bg-iceBg/50">
+            <img src="${getProductImage(p)}" alt="${escapeHtml(p.name)}" class="w-16 h-16 rounded-xl object-cover border border-borderSubtle bg-navy shrink-0">
+            <div class="flex-1 min-w-0">
+              <p class="font-bold text-sm text-navy truncate">${escapeHtml(p.name)}</p>
+              <p class="text-[11px] text-steel">${escapeHtml(p.sku)} · ${formatMoney(p.price)} c/u</p>
+              <div class="flex items-center gap-2 mt-2">
+                <button type="button" onclick="updateCartQty('${escapeHtml(p.id)}', -1)" class="w-7 h-7 rounded-lg bg-white border border-borderSubtle text-navy font-bold text-sm hover:border-royal">-</button>
+                <span class="text-xs font-bold text-navy min-w-[20px] text-center">${item.qty}</span>
+                <button type="button" onclick="updateCartQty('${escapeHtml(p.id)}', 1)" ${item.qty >= maxStock ? 'disabled' : ''} class="w-7 h-7 rounded-lg bg-white border border-borderSubtle text-navy font-bold text-sm ${item.qty >= maxStock ? 'opacity-40 cursor-not-allowed' : 'hover:border-royal'}">+</button>
+                <button type="button" onclick="removeFromCart('${escapeHtml(p.id)}')" class="ml-2 text-[11px] font-semibold text-danger hover:underline">Quitar</button>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="font-serif font-bold text-base text-navy">$${lineTotal.toLocaleString('es-MX')}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const dep = calcDeposit(totalAmount);
+      const bal = totalAmount - dep;
+      const waFmt = formatPhoneDisplay(appState.config.whatsappNumber);
+
+      document.getElementById('order-transfer-required-msg').innerHTML = `Para confirmar y poder <strong>entregar tus productos</strong>, realiza el adelanto por transferencia y envía tu <strong>comprobante de pago</strong> junto con tu folio al WhatsApp del barbero: <strong class="text-royal">${waFmt}</strong>.`;
+      document.getElementById('order-bank-details').innerHTML = renderBankDetailsHtml();
+
+      document.getElementById('cart-totals-summary').innerHTML = `
+        <div class="flex justify-between gap-2"><span class="text-steel">Artículos</span><strong class="text-navy">${totalQty}</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-steel">Total</span><span class="text-navy font-medium">${formatMoney(totalAmount)}</span></div>
+        <div class="pt-3 border-t border-borderSubtle space-y-1.5">
+          <div class="flex justify-between text-base"><span class="font-bold text-royal">Adelanto (${appState.config.depositPercent}%)</span><strong class="text-royal">${formatMoney(dep)}</strong></div>
+          <div class="flex justify-between text-xs text-steel"><span>Resto al entregar</span><span>${formatMoney(bal)}</span></div>
+        </div>
+        <p class="pt-2 text-[11px] text-navy/80 border-t border-borderSubtle">Es obligatorio presentar o enviar tu comprobante de transferencia para la entrega de tus productos.</p>
+      `;
+    }
+
+    window.addToCart = function(productId) {
+      const p = appState.products.find(x => x.id === productId && x.active);
+      if (!p) return;
+      const maxStock = Math.max(0, Number(p.stock) || 0);
+      if (maxStock <= 0) { showToast('Este producto está agotado.', 'error'); return; }
+
+      document.getElementById('order-receipt').classList.add('hidden');
+      const existing = cart.find(c => c.productId === productId);
+      if (existing) {
+        if (existing.qty >= maxStock) {
+          showToast('Ya agregaste el máximo disponible en stock.', 'info');
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        cart.push({ productId, qty: 1 });
+      }
+      saveCartLocal();
+      renderProductsCatalog();
+      renderCart();
+      showToast(`"${p.name}" agregado al carrito.`);
+    };
+
+    window.updateCartQty = function(productId, delta) {
+      const idx = cart.findIndex(c => c.productId === productId);
+      if (idx === -1) return;
+      const p = appState.products.find(x => x.id === productId);
+      const maxStock = p ? Math.max(0, Number(p.stock) || 0) : 0;
+      const nextQty = cart[idx].qty + delta;
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+      } else if (nextQty > maxStock) {
+        showToast('No hay más unidades disponibles en stock.', 'info');
+        return;
+      } else {
+        cart[idx].qty = nextQty;
+      }
+      saveCartLocal();
+      renderProductsCatalog();
+      renderCart();
+    };
+
+    window.removeFromCart = function(productId) {
+      cart = cart.filter(c => c.productId !== productId);
+      saveCartLocal();
+      renderProductsCatalog();
+      renderCart();
+    };
+
+    window.clearProductCart = function() {
+      cart = [];
+      saveCartLocal();
+      renderProductsCatalog();
+      renderCart();
+      showToast('Carrito vaciado.', 'info');
+    };
+
+    window.confirmProductOrder = async function() {
+      syncCartWithInventory();
+      if (!cart.length) { showToast('Tu carrito está vacío.', 'error'); return; }
+
+      const name = document.getElementById('order-client-name').value.trim();
+      const phone = sanitizePhone(document.getElementById('order-client-phone').value);
+      const notes = document.getElementById('order-client-notes').value.trim();
+      const accepted = document.getElementById('order-accept-policy').checked;
+
+      if (name.length < 3) { showToast('Escribe tu nombre completo.', 'error'); return; }
+      if (phone.length !== 10) { showToast('Ingresa un WhatsApp válido de 10 dígitos.', 'error'); return; }
+      if (!accepted) { showToast('Acepta las condiciones de apartado para continuar.', 'error'); return; }
+
+      const orderItems = [];
+      let total = 0;
+      for (const ci of cart) {
+        const p = appState.products.find(x => x.id === ci.productId);
+        if (!p || Number(p.stock) < ci.qty) {
+          showToast(`Stock insuficiente para "${p ? p.name : 'un producto'}". Revisa tu carrito.`, 'error');
+          renderProductsCatalog();
+          renderCart();
+          return;
+        }
+        orderItems.push({ productId: p.id, sku: p.sku, name: p.name, price: Number(p.price), qty: ci.qty });
+        total += Number(p.price) * ci.qty;
+      }
+
+      for (const item of orderItems) {
+        const p = appState.products.find(x => x.id === item.productId);
+        if (p) p.stock = Math.max(0, Number(p.stock) - item.qty);
+      }
+
+      const now = new Date();
+      const dep = calcDeposit(total);
+      const newOrder = {
+        id: 'o_' + Date.now(),
+        folio: `NP-${now.getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`,
+        date: toLocalDateStr(now),
+        time: formatLocalTimeHHMM(now),
+        clientName: name,
+        clientPhone: phone,
+        notes,
+        items: orderItems,
+        total,
+        deposit: dep,
+        balance: total - dep,
+        paymentMethod: 'Transferencia bancaria',
+        status: 'Pendiente de comprobante',
+        stockDeducted: true
+      };
+
+      appState.orders.unshift(newOrder);
+      cart = [];
+      saveCartLocal();
+      showOrderReceipt(newOrder);
+      const synced = await persistState();
+      if (synced) showToast('¡Pedido apartado! Envía tu comprobante por WhatsApp.');
+    };
+
+    function showOrderReceipt(order) {
+      document.getElementById('cart-empty-state').classList.add('hidden');
+      document.getElementById('cart-checkout-area').classList.add('hidden');
+      document.getElementById('btn-clear-cart').classList.add('hidden');
+      document.getElementById('order-receipt').classList.remove('hidden');
+
+      const waBarberRaw = sanitizePhone(appState.config.whatsappNumber) || '5658873798';
+      const waBarberFmt = formatPhoneDisplay(waBarberRaw);
+      const st = getStatusStyle(order.status);
+
+      document.getElementById('order-receipt-alert').innerHTML = `
+        <strong class="block text-navy mb-1">Importante para la entrega:</strong>
+        Para apartar y poder <strong>entregar tus productos</strong>, envía tu <strong>comprobante del adelanto por transferencia</strong> junto con este folio al WhatsApp del barbero: <strong class="text-royal">${waBarberFmt}</strong>.
+      `;
+
+      const itemsRows = (order.items || []).map(i => `
+        <div class="flex justify-between text-xs sm:text-sm gap-2">
+          <span class="text-navy">${i.qty}x ${escapeHtml(i.name)} <span class="text-steel">(${escapeHtml(i.sku)})</span></span>
+          <strong class="text-navy shrink-0">$${(Number(i.price) * i.qty).toLocaleString('es-MX')}</strong>
+        </div>
+      `).join('');
+
+      const html = `
+        <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-steel">Folio de pedido</span>
+            <p class="font-serif font-bold text-2xl text-navy">${escapeHtml(order.folio)}</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold ${st.badge}">${escapeHtml(order.status)}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div><span class="text-xs text-steel block">Cliente</span><strong class="text-navy">${escapeHtml(order.clientName)}</strong></div>
+          <div><span class="text-xs text-steel block">WhatsApp</span><strong class="text-navy">${escapeHtml(order.clientPhone)}</strong></div>
+          <div><span class="text-xs text-steel block">Fecha</span><strong class="text-navy">${formatDateHuman(order.date)}</strong></div>
+          <div><span class="text-xs text-steel block">Hora</span><strong class="text-navy">${escapeHtml(order.time)} hrs</strong></div>
+        </div>
+        <div class="pt-3 border-t border-borderSubtle space-y-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-steel block mb-1">Productos</span>
+          ${itemsRows}
+        </div>
+        <div class="pt-3 border-t border-borderSubtle text-sm space-y-1">
+          <div class="flex justify-between"><span class="text-steel">Total</span><strong class="text-navy">${formatMoney(order.total)}</strong></div>
+          <div class="flex justify-between"><span class="text-steel">Adelanto (Transferencia)</span><strong class="text-royal">${formatMoney(order.deposit)}</strong></div>
+          <div class="flex justify-between"><span class="text-steel">Resto al entregar</span><strong class="text-navy">${formatMoney(order.balance)}</strong></div>
+        </div>
+      `;
+
+      document.getElementById('order-receipt-card').innerHTML = html;
+      lastOrderPrintHtml = `
+        <h2 class="font-serif font-bold text-xl text-navy mb-2">Navaja &amp; Estilo — Pedido de Productos</h2>
+        <p class="text-xs text-steel mb-4">Se requiere el adelanto y presentar comprobante de pago al WhatsApp <strong>${waBarberFmt}</strong> para la entrega de tus productos.</p>
+        ${html}
+      `;
+
+      document.getElementById('order-receipt-wa-barber-link').href = buildWaUrl(waBarberRaw, buildOrderMessage(order, 'barber'));
+      document.getElementById('order-receipt-wa-barber-label').textContent = `Enviar al barbero (${waBarberRaw})`;
+      document.getElementById('order-receipt-wa-client-link').href = buildWaUrl(order.clientPhone, buildOrderMessage(order, 'client'));
+      document.getElementById('order-receipt-wa-client-label').textContent = `Guardar en mi WhatsApp`;
+    }
+
+    window.printOrderReceipt = function() {
+      if (!lastOrderPrintHtml) return;
+      document.getElementById('print-area').innerHTML = lastOrderPrintHtml;
+      window.print();
+    };
+
+    window.resetOrderFlow = function() {
+      document.getElementById('order-client-name').value = '';
+      document.getElementById('order-client-phone').value = '';
+      document.getElementById('order-client-notes').value = '';
+      document.getElementById('order-accept-policy').checked = false;
+      document.getElementById('order-receipt').classList.add('hidden');
+      renderCart();
+    };
 
     window.reserveSpecificService = function(id) {
       booking.serviceId = id;
@@ -1745,7 +2105,7 @@
               <span class="text-[11px] font-bold uppercase tracking-wider text-royal block">Barbero asignado</span>
               <span class="font-bold text-base text-navy">Atiende: ${escapeHtml(b.name)}</span>
             </div>
-            <span class="px-3 py-1 rounded-full bg-iceSoft text-navy text-xs font-semibold">Turnos por hora</span>
+            <span class="px-3 py-1 rounded-full bg-iceSoft text-navy text-xs font-semibold">Con cita previa</span>
           </div>
         `;
       } else {
@@ -1852,7 +2212,7 @@
       grid.innerHTML = html;
 
       document.getElementById('step2-selection-hint').textContent = booking.date
-        ? (booking.autoSelectedDate ? `Seleccionamos automáticamente el próximo día disponible: ${formatDateHuman(booking.date)}.` : `Fecha elegida: ${formatDateHuman(booking.date)}.`)
+        ? (booking.autoSelectedDate ? `Próximo día disponible: ${formatDateHuman(booking.date)}.` : `Fecha elegida: ${formatDateHuman(booking.date)}.`)
         : 'Elige una fecha con turnos libres.';
 
       const notice = document.getElementById('step2-day-notice');
@@ -1866,7 +2226,7 @@
         } else if (resSel.availableCount === 0) {
           notice.classList.remove('hidden');
           noticeText.innerHTML = booking.date === todayStr
-            ? `<strong>Ya no hay horarios disponibles para hoy</strong> (hora local: ${formatLocalTimeHHMM(now)}).`
+            ? `<strong>Ya no hay horarios disponibles para hoy.</strong>`
             : `<strong>Sin turnos disponibles</strong> para la fecha seleccionada.`;
         } else {
           notice.classList.add('hidden');
@@ -1882,7 +2242,7 @@
       const now = new Date();
       const srv = appState.services.find(s => s.id === booking.serviceId) || appState.services[0];
       const next = findNextAvailableDate(toLocalDateStr(now), srv.duration, booking.barberId, now);
-      if (!next) { showToast('No hay fechas disponibles en los próximos 45 días.', 'error'); return; }
+      if (!next) { showToast('No hay fechas disponibles próximamente.', 'error'); return; }
       booking.date = next;
       booking.time = '';
       booking.autoSelectedDate = false;
@@ -1901,18 +2261,7 @@
       const res = computeDaySlots(booking.date, srv.duration, booking.barberId, now);
 
       document.getElementById('step3-date-label').textContent = `${formatDateHuman(booking.date)} · ${srv.name} (${srv.duration} min)`;
-      document.getElementById('step3-clock-info').textContent = `Hora local: ${clockStr} · Anticipación: ${appState.config.minAnticipacionMin} min`;
-
-      const pastBar = document.getElementById('step3-past-bar');
-      const showPast = document.getElementById('toggle-show-past').checked;
-      if (res.isToday && res.pastCount > 0) {
-        pastBar.classList.remove('hidden');
-        pastBar.classList.add('flex');
-        document.getElementById('step3-past-count-text').innerHTML = `<strong>${res.pastCount} horarios de hoy ya pasaron</strong> (antes de las ${fromMinutes(res.cutoffMin)}) y fueron ocultados.`;
-      } else {
-        pastBar.classList.add('hidden');
-        pastBar.classList.remove('flex');
-      }
+      document.getElementById('step3-clock-info').textContent = `Hora local: ${clockStr}`;
 
       const emptyNotice = document.getElementById('step3-empty-notice');
       const emptyText = document.getElementById('step3-empty-text');
@@ -1924,17 +2273,13 @@
       } else if (res.availableCount === 0) {
         emptyNotice.classList.remove('hidden');
         emptyText.textContent = res.isToday
-          ? `Ya no hay horarios disponibles para hoy (hora local: ${clockStr}). Elige otro día o pulsa el botón.`
-          : `Ya no quedan turnos disponibles para este día. Elige otra fecha.`;
+          ? `Ya no hay horarios disponibles para hoy. Elige otra fecha.`
+          : `No quedan turnos disponibles para este día. Elige otra fecha.`;
       } else {
         emptyNotice.classList.add('hidden');
       }
 
-      const visibleSlots = res.slots.filter(sl => sl.status !== 'break' && (sl.status !== 'past' || showPast));
-      grid.innerHTML = visibleSlots.map(sl => {
-        if (sl.status === 'past') {
-          return `<button type="button" disabled class="py-3 px-2 rounded-xl text-xs font-medium bg-slate-200 text-slate-400 border border-slate-300 cursor-not-allowed flex flex-col items-center"><span class="line-through">${sl.time}</span><span class="text-[10px] mt-0.5">Ya pasó</span></button>`;
-        }
+      grid.innerHTML = res.slots.map(sl => {
         if (sl.status === 'busy') {
           return `<button type="button" disabled class="py-3 px-2 rounded-xl text-xs font-medium bg-slate-200 text-slate-500 border border-slate-300 cursor-not-allowed flex flex-col items-center"><span class="line-through">${sl.time}</span><span class="text-[10px] mt-0.5">Ocupado</span></button>`;
         }
@@ -1950,23 +2295,23 @@
       renderTimeSlots();
     };
 
-    function renderBankDetailsHtml(includeCopy = true) {
+    function renderBankDetailsHtml() {
       const cfg = appState.config;
       const clabe = (cfg.clabe || '').trim();
       return `
-        <div class="flex justify-between gap-2"><span class="text-steel">Banco:</span><strong class="text-navy text-right">${escapeHtml(cfg.bankName || 'Por configurar')}</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-steel">Banco:</span><strong class="text-navy text-right">${escapeHtml(cfg.bankName || 'Transferencia bancaria')}</strong></div>
         <div class="flex justify-between gap-2"><span class="text-steel">Titular:</span><strong class="text-navy text-right">${escapeHtml(cfg.accountHolder || 'César')}</strong></div>
         <div class="pt-1 border-t border-borderSubtle">
           <span class="text-steel block mb-1">CLABE / No. de cuenta:</span>
           ${clabe
             ? `<div class="flex items-center justify-between gap-2 bg-iceBg px-3 py-2 rounded-lg border border-borderSubtle">
                 <strong class="font-mono text-sm text-navy break-all">${escapeHtml(clabe)}</strong>
-                ${includeCopy ? `<button type="button" onclick="copyText('${escapeHtml(clabe)}', 'CLABE copiada')" class="px-2.5 py-1 rounded bg-navy text-white text-[11px] font-semibold hover:bg-royal shrink-0">Copiar</button>` : ''}
+                <button type="button" onclick="copyConfiguredClabe()" class="px-2.5 py-1 rounded bg-navy text-white text-[11px] font-semibold hover:bg-royal shrink-0">Copiar</button>
               </div>`
-            : `<p class="text-[11px] font-semibold text-amber-800 bg-amber-50 px-2.5 py-2 rounded-lg border border-amber-200">Configura tu CLABE / número de cuenta desde el Panel barbero.</p>`
+            : `<p class="text-[11px] text-steel bg-iceBg px-2.5 py-2 rounded-lg border border-borderSubtle">Solicita la CLABE por WhatsApp al enviar tu folio.</p>`
           }
         </div>
-        <div class="text-[11px] text-steel pt-1"><strong>Concepto:</strong> ${escapeHtml(cfg.transferNote || 'En concepto coloca tu nombre y folio de cita.')}</div>
+        ${cfg.transferNote ? `<div class="text-[11px] text-steel pt-1"><strong>Concepto:</strong> ${escapeHtml(cfg.transferNote)}</div>` : ''}
       `;
     }
 
@@ -1976,8 +2321,8 @@
       const bal = srv.price - dep;
       const waFmt = formatPhoneDisplay(appState.config.whatsappNumber);
 
-      document.getElementById('step4-transfer-required-msg').innerHTML = `Para confirmar tu cita, envía tu <strong>comprobante de transferencia</strong> junto con el <strong>comprobante de tu cita reservada</strong> al WhatsApp del barbero: <strong class="text-royal">${waFmt}</strong>.`;
-      document.getElementById('step4-bank-details').innerHTML = renderBankDetailsHtml(true);
+      document.getElementById('step4-transfer-required-msg').innerHTML = `Para confirmar tu cita, envía tu <strong>comprobante de transferencia</strong> junto con el folio de tu cita al WhatsApp del barbero: <strong class="text-royal">${waFmt}</strong>.`;
+      document.getElementById('step4-bank-details').innerHTML = renderBankDetailsHtml();
 
       document.getElementById('step4-summary').innerHTML = `
         <div class="flex justify-between gap-2"><span class="text-steel">Servicio</span><strong class="text-navy text-right">${escapeHtml(srv.name)}</strong></div>
@@ -1991,24 +2336,7 @@
           <div class="flex justify-between text-xs text-steel"><span>Resto en barbería</span><span>${formatMoney(bal)}</span></div>
         </div>
       `;
-      selectPaymentMethod(booking.paymentMethod);
     }
-
-    window.selectPaymentMethod = function(method) {
-      booking.paymentMethod = method;
-      const setBtn = (id, active) => {
-        document.getElementById(id).className = active
-          ? 'p-3 rounded-xl border-2 border-navy bg-white text-left transition-all shadow-sm'
-          : 'p-3 rounded-xl border border-borderSubtle bg-white text-left hover:border-royal transition-all';
-      };
-      setBtn('pay-method-transfer', method === 'Transferencia bancaria');
-      setBtn('pay-method-card', method === 'Tarjeta (demo)');
-      setBtn('pay-method-mp', method === 'Mercado Pago (demo)');
-      document.getElementById('transfer-instructions-box').classList.toggle('hidden', method !== 'Transferencia bancaria');
-      document.getElementById('btn-confirm-booking-text').textContent = method === 'Transferencia bancaria'
-        ? 'Confirmar reserva y obtener comprobante'
-        : 'Simular pago (demo) y obtener comprobante';
-    };
 
     window.confirmBooking = async function() {
       const name = document.getElementById('client-name').value.trim();
@@ -2031,13 +2359,13 @@
       const bufferMin = Number(appState.config.bufferMinutes) || 0;
 
       if (booking.date < todayStr || (booking.date === todayStr && slotStartMin < nowMin + minAnticip)) {
-        showToast('El horario seleccionado ya expiró. Elige otro horario.', 'error');
+        showToast('El horario seleccionado ya no está disponible. Elige otro.', 'error');
         booking.time = '';
         goToStep(3);
         return;
       }
       if (!isBarberFreeForSlot(booking.date, slotStartMin, srv.duration, bufferMin, booking.assignedBarberId)) {
-        showToast('Este horario ya no está disponible. Elige otro.', 'error');
+        showToast('Este horario ya fue ocupado. Elige otro.', 'error');
         booking.time = '';
         goToStep(3);
         return;
@@ -2060,14 +2388,14 @@
         total: srv.price,
         deposit: dep,
         balance: srv.price - dep,
-        paymentMethod: booking.paymentMethod,
-        status: booking.paymentMethod === 'Transferencia bancaria' ? 'Pendiente de comprobante' : 'Apartado pagado'
+        paymentMethod: 'Transferencia bancaria',
+        status: 'Pendiente de comprobante'
       };
 
       appState.appointments.unshift(newAppt);
-      const synced = await persistState();
       showReceipt(newAppt);
-      if (synced) showToast('¡Cita reservada! Envía tus comprobantes por WhatsApp.');
+      const synced = await persistState();
+      if (synced) showToast('¡Cita reservada! Envía tu comprobante por WhatsApp.');
     };
 
     function showReceipt(appt) {
@@ -2076,11 +2404,11 @@
 
       const waBarberRaw = sanitizePhone(appState.config.whatsappNumber) || '5658873798';
       const waBarberFmt = formatPhoneDisplay(waBarberRaw);
-      const badgeCls = appt.status === 'Pendiente de comprobante' ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-800';
+      const st = getStatusStyle(appt.status);
 
       document.getElementById('receipt-transfer-alert').innerHTML = `
-        <strong class="block text-navy mb-1">Paso final para confirmar tu cita:</strong>
-        Envía tu <strong>comprobante de transferencia</strong> junto con el <strong>comprobante de tu cita reservada</strong> al WhatsApp del barbero: <strong class="text-royal">${waBarberFmt}</strong>.
+        <strong class="block text-navy mb-1">Último paso para confirmar tu cita:</strong>
+        Envía tu <strong>comprobante de transferencia</strong> junto con el folio de tu cita al WhatsApp del barbero: <strong class="text-royal">${waBarberFmt}</strong>.
       `;
 
       const html = `
@@ -2089,7 +2417,7 @@
             <span class="text-[11px] font-bold uppercase tracking-wider text-steel">Folio de cita</span>
             <p class="font-serif font-bold text-2xl text-navy">${escapeHtml(appt.folio)}</p>
           </div>
-          <span class="px-3 py-1 rounded-full text-xs font-semibold ${badgeCls}">${escapeHtml(appt.status)}</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold ${st.badge}">${escapeHtml(appt.status)}</span>
         </div>
         <div class="grid grid-cols-2 gap-3 text-sm">
           <div><span class="text-xs text-steel block">Cliente</span><strong class="text-navy">${escapeHtml(appt.clientName)}</strong></div>
@@ -2100,27 +2428,32 @@
           <div><span class="text-xs text-steel block">Hora</span><strong class="text-navy">${escapeHtml(appt.time)} hrs</strong></div>
         </div>
         <div class="pt-3 border-t border-borderSubtle text-sm space-y-1">
-          <div class="flex justify-between"><span class="text-steel">Apartado (${escapeHtml(appt.paymentMethod)})</span><strong class="text-royal">${formatMoney(appt.deposit)}</strong></div>
+          <div class="flex justify-between"><span class="text-steel">Apartado (Transferencia)</span><strong class="text-royal">${formatMoney(appt.deposit)}</strong></div>
           <div class="flex justify-between"><span class="text-steel">Saldo en barbería</span><strong class="text-navy">${formatMoney(appt.balance)}</strong></div>
         </div>
       `;
       document.getElementById('receipt-card').innerHTML = html;
-      document.getElementById('print-area').innerHTML = `
-        <h2 class="font-serif font-bold text-xl text-navy mb-2">Navaja &amp; Estilo — Comprobante</h2>
-        <p class="text-xs text-steel mb-4">Envía tu comprobante de transferencia junto con este comprobante al WhatsApp del barbero: <strong>${waBarberFmt}</strong>.</p>
+      lastAppointmentPrintHtml = `
+        <h2 class="font-serif font-bold text-xl text-navy mb-2">Navaja &amp; Estilo — Comprobante de Cita</h2>
+        <p class="text-xs text-steel mb-4">Envía tu comprobante de transferencia junto con este folio al WhatsApp del barbero: <strong>${waBarberFmt}</strong>.</p>
         ${html}
       `;
 
       document.getElementById('receipt-wa-barber-link').href = buildWaUrl(waBarberRaw, buildTicketMessage(appt, 'barber'));
       document.getElementById('receipt-wa-barber-label').textContent = `Enviar al barbero (${waBarberRaw})`;
       document.getElementById('receipt-wa-client-link').href = buildWaUrl(appt.clientPhone, buildTicketMessage(appt, 'client'));
-      document.getElementById('receipt-wa-client-label').textContent = `Enviar al cliente (${appt.clientPhone})`;
+      document.getElementById('receipt-wa-client-label').textContent = `Guardar en mi WhatsApp`;
     }
+
+    window.printAppointmentReceipt = function() {
+      if (!lastAppointmentPrintHtml) return;
+      document.getElementById('print-area').innerHTML = lastAppointmentPrintHtml;
+      window.print();
+    };
 
     window.resetBookingFlow = function() {
       booking.date = '';
       booking.time = '';
-      booking.paymentMethod = 'Transferencia bancaria';
       document.getElementById('client-name').value = '';
       document.getElementById('client-phone').value = '';
       document.getElementById('client-notes').value = '';
@@ -2130,33 +2463,38 @@
       goToStep(1);
     };
 
-    // =========================================================================
-    // 7. MIS CITAS
-    // =========================================================================
     window.searchAppointments = function(e) {
-      e.preventDefault();
+      if (e && e.preventDefault) e.preventDefault();
       const q = document.getElementById('lookup-query').value.trim().toLowerCase();
       const res = document.getElementById('lookup-results');
       if (!q) { showToast('Ingresa tu folio o teléfono.', 'info'); return; }
       const digits = sanitizePhone(q);
-      const matches = appState.appointments.filter(a =>
+
+      const apptMatches = appState.appointments.filter(a =>
         a.folio.toLowerCase() === q || (digits.length >= 6 && sanitizePhone(a.clientPhone).includes(digits))
       );
-      if (!matches.length) {
-        res.innerHTML = `<div class="p-6 text-center rounded-2xl border border-borderSubtle bg-white text-sm text-steel">No encontramos ninguna cita con "<strong>${escapeHtml(q)}</strong>".</div>`;
+      const orderMatches = appState.orders.filter(o =>
+        o.folio.toLowerCase() === q || (digits.length >= 6 && sanitizePhone(o.clientPhone).includes(digits))
+      );
+
+      if (!apptMatches.length && !orderMatches.length) {
+        res.innerHTML = `<div class="p-6 text-center rounded-2xl border border-borderSubtle bg-white text-sm text-steel">No encontramos reservas con "<strong>${escapeHtml(q)}</strong>".</div>`;
         return;
       }
+
       const waBarberRaw = sanitizePhone(appState.config.whatsappNumber) || '5658873798';
       const waBarberFmt = formatPhoneDisplay(waBarberRaw);
-      res.innerHTML = matches.map(a => {
-        const badgeCls = a.status === 'Cancelada' ? 'bg-dangerBg text-danger' : a.status === 'Pendiente de comprobante' ? 'bg-amber-100 text-amber-900' : a.status === 'Completada' ? 'bg-slate-200 text-slate-700' : 'bg-emerald-100 text-emerald-800';
+
+      const apptHtml = apptMatches.map(a => {
+        const st = getStatusStyle(a.status);
         return `
-          <div class="p-5 rounded-2xl border border-borderSubtle bg-white space-y-3">
+          <div class="p-5 rounded-2xl border ${st.card} space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="space-y-1 text-sm">
                 <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-navy text-white text-[10px] font-bold uppercase">Cita</span>
                   <strong class="font-serif text-lg text-navy">${escapeHtml(a.folio)}</strong>
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeCls}">${escapeHtml(a.status)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${st.badge}">${escapeHtml(a.status)}</span>
                 </div>
                 <p class="text-navy font-semibold">${escapeHtml(a.serviceName)} · ${escapeHtml(a.barberName)}</p>
                 <p class="text-xs text-steel">${formatDateHuman(a.date)} a las ${escapeHtml(a.time)} hrs</p>
@@ -2165,7 +2503,7 @@
               <div class="flex flex-wrap gap-2">
                 ${a.status === 'Pendiente de comprobante' ? `
                   <a href="${buildWaUrl(waBarberRaw, buildTicketMessage(a, 'barber'))}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800">
-                    Enviar comprobante (${waBarberRaw})
+                    Enviar comprobante
                   </a>
                 ` : ''}
                 ${a.status !== 'Cancelada' && a.status !== 'Completada' ? `
@@ -2176,13 +2514,52 @@
               </div>
             </div>
             ${a.status === 'Pendiente de comprobante' ? `
-              <p class="text-xs text-navy bg-iceSoft border border-royal/25 rounded-xl px-3.5 py-2">
-                Recuerda enviar tu comprobante de transferencia junto con tu comprobante de cita reservada al WhatsApp del barbero: <strong>${waBarberFmt}</strong>.
+              <p class="text-xs text-navy bg-white/80 border border-amber-200 rounded-xl px-3.5 py-2">
+                Envía tu comprobante de transferencia junto con tu folio al WhatsApp del barbero: <strong>${waBarberFmt}</strong>.
               </p>
             ` : ''}
           </div>
         `;
       }).join('');
+
+      const orderHtml = orderMatches.map(o => {
+        const st = getStatusStyle(o.status);
+        const itemsText = (o.items || []).map(i => `${i.qty}x ${escapeHtml(i.name)}`).join(', ');
+        return `
+          <div class="p-5 rounded-2xl border ${st.card} space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1 text-sm">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-royal text-white text-[10px] font-bold uppercase">Pedido</span>
+                  <strong class="font-serif text-lg text-navy">${escapeHtml(o.folio)}</strong>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${st.badge}">${escapeHtml(o.status)}</span>
+                </div>
+                <p class="text-navy font-semibold">${itemsText}</p>
+                <p class="text-xs text-steel">Total: <strong>${formatMoney(o.total)}</strong> · Adelanto: <strong class="text-royal">${formatMoney(o.deposit)}</strong> · Resta: <strong class="text-navy">${formatMoney(o.balance)}</strong></p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${o.status === 'Pendiente de comprobante' ? `
+                  <a href="${buildWaUrl(waBarberRaw, buildOrderMessage(o, 'barber'))}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800">
+                    Enviar comprobante
+                  </a>
+                ` : ''}
+                ${o.status !== 'Cancelado' && o.status !== 'Entregado' ? `
+                  <button type="button" onclick="cancelOrderByClient('${escapeHtml(o.id)}')" class="px-3.5 py-2 rounded-xl border border-red-200 bg-dangerBg text-danger text-xs font-semibold hover:bg-red-100">
+                    Cancelar pedido
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+            ${o.status === 'Pendiente de comprobante' ? `
+              <p class="text-xs text-navy bg-white/80 border border-amber-200 rounded-xl px-3.5 py-2">
+                Se requiere tu comprobante del adelanto por transferencia al WhatsApp <strong>${waBarberFmt}</strong> para entregar tus productos.
+              </p>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      res.innerHTML = apptHtml + orderHtml;
     };
 
     window.cancelAppointmentByClient = async function(id) {
@@ -2192,12 +2569,36 @@
       const synced = await persistState();
       if (synced) showToast('Cita cancelada y horario liberado.');
       document.getElementById('lookup-query').value = a.folio;
-      searchAppointments(new Event('submit'));
+      searchAppointments();
     };
 
-    // =========================================================================
-    // 8. HORARIOS, BLOQUEOS Y DATOS BANCARIOS PÚBLICOS
-    // =========================================================================
+    function applyOrderStockTransition(order, nextStatus) {
+      if (nextStatus === 'Cancelado' && order.stockDeducted) {
+        for (const item of order.items || []) {
+          const p = appState.products.find(x => x.id === item.productId);
+          if (p) p.stock = (Number(p.stock) || 0) + item.qty;
+        }
+        order.stockDeducted = false;
+      } else if (nextStatus !== 'Cancelado' && !order.stockDeducted) {
+        for (const item of order.items || []) {
+          const p = appState.products.find(x => x.id === item.productId);
+          if (p) p.stock = Math.max(0, (Number(p.stock) || 0) - item.qty);
+        }
+        order.stockDeducted = true;
+      }
+    }
+
+    window.cancelOrderByClient = async function(id) {
+      const o = appState.orders.find(x => x.id === id);
+      if (!o) return;
+      applyOrderStockTransition(o, 'Cancelado');
+      o.status = 'Cancelado';
+      const synced = await persistState();
+      if (synced) showToast('Pedido cancelado y unidades liberadas.');
+      document.getElementById('lookup-query').value = o.folio;
+      searchAppointments();
+    };
+
     function renderPublicScheduleAndBlocks() {
       const order = [1, 2, 3, 4, 5, 6, 0];
       const todayDay = new Date().getDay();
@@ -2229,24 +2630,21 @@
       const waRaw = sanitizePhone(cfg.whatsappNumber) || '5658873798';
       const waFmt = formatPhoneDisplay(waRaw);
       document.getElementById('public-transfer-card').innerHTML = `
-        <p><span class="text-slate-400">Banco:</span> <strong>${escapeHtml(cfg.bankName || 'Por configurar')}</strong></p>
+        <p><span class="text-slate-400">Banco:</span> <strong>${escapeHtml(cfg.bankName || 'Transferencia bancaria')}</strong></p>
         <p><span class="text-slate-400">Titular:</span> <strong>${escapeHtml(cfg.accountHolder || 'César')}</strong></p>
         ${cfg.clabe
           ? `<div class="bg-navyMid p-2.5 rounded-lg border border-white/10 flex items-center justify-between gap-2">
               <strong class="font-mono text-xs text-white break-all">${escapeHtml(cfg.clabe)}</strong>
-              <button type="button" onclick="copyText('${escapeHtml(cfg.clabe)}', 'CLABE copiada')" class="px-2 py-1 rounded bg-royal text-white text-[10px] font-semibold shrink-0">Copiar</button>
+              <button type="button" onclick="copyConfiguredClabe()" class="px-2 py-1 rounded bg-royal text-white text-[10px] font-semibold shrink-0">Copiar</button>
             </div>`
-          : `<p class="text-amber-300 text-[11px]">Configura la CLABE en el Panel barbero.</p>`}
-        <p class="text-[11px] text-slate-300">${escapeHtml(cfg.transferNote || '')}</p>
+          : `<p class="text-slate-300 text-[11px]">Solicita la CLABE por WhatsApp al enviar tu folio.</p>`}
+        ${cfg.transferNote ? `<p class="text-[11px] text-slate-300">${escapeHtml(cfg.transferNote)}</p>` : ''}
       `;
       const waBtn = document.getElementById('public-wa-barber-btn');
       waBtn.href = buildWaUrl(waRaw, 'Hola, quiero enviar un comprobante o pedir información en Navaja & Estilo.');
       waBtn.textContent = `WhatsApp barbero (${waFmt})`;
     }
 
-    // =========================================================================
-    // 9. PANEL BARBERO COMPLETO (PIN: 1234)
-    // =========================================================================
     window.openAdminModal = function() {
       document.getElementById('admin-modal').classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
@@ -2257,17 +2655,19 @@
     };
     window.verifyAdminPin = function(e) {
       e.preventDefault();
-      if (document.getElementById('admin-pin-input').value.trim() === '1234') {
+      if (document.getElementById('admin-pin-input').value.trim() === ADMIN_PIN) {
+        document.getElementById('admin-pin-input').value = '';
         document.getElementById('admin-pin-view').classList.add('hidden');
         document.getElementById('admin-dashboard-view').classList.remove('hidden');
         renderAdminPanel();
         showToast('Bienvenido al panel barbero.');
       } else {
-        showToast('PIN incorrecto. Usa 1234 para la demostración.', 'error');
+        document.getElementById('admin-pin-input').value = '';
+        showToast('PIN incorrecto.', 'error');
       }
     };
     window.switchAdminTab = function(tab) {
-      ['citas', 'productos', 'catalogo', 'bloqueos', 'horarios'].forEach(t => {
+      ['citas', 'pedidos', 'productos', 'catalogo', 'bloqueos', 'horarios'].forEach(t => {
         document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
         document.getElementById(`tab-btn-${t}`).className = t === tab
           ? 'px-4 py-2.5 text-sm font-semibold border-b-2 border-navy text-navy whitespace-nowrap'
@@ -2277,6 +2677,7 @@
 
     function renderAdminPanel() {
       renderAdminCitas();
+      renderAdminOrders();
       renderAdminProducts();
       renderAdminCatalog();
       renderAdminBlocks();
@@ -2308,6 +2709,7 @@
 
       let list = [...appState.appointments].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
       if (adminApptFilter === 'pendientes') list = list.filter(a => a.status === 'Pendiente de comprobante');
+      if (adminApptFilter === 'confirmadas') list = list.filter(a => a.status === 'Confirmada' || a.status === 'Apartado pagado');
       if (adminApptFilter === 'proximas') list = list.filter(a => a.date >= todayStr && a.status !== 'Cancelada' && a.status !== 'Completada');
       if (adminApptFilter === 'completadas') list = list.filter(a => a.status === 'Completada');
       if (adminApptFilter === 'canceladas') list = list.filter(a => a.status === 'Cancelada');
@@ -2318,29 +2720,30 @@
         return;
       }
       container.innerHTML = list.map(a => {
-        const badgeCls = a.status === 'Cancelada' ? 'bg-dangerBg text-danger' : a.status === 'Pendiente de comprobante' ? 'bg-amber-100 text-amber-900' : a.status === 'Completada' ? 'bg-slate-200 text-slate-700' : 'bg-emerald-100 text-emerald-800';
+        const st = getStatusStyle(a.status);
         return `
-          <div class="bg-white p-4 rounded-xl border border-borderSubtle flex flex-col gap-3">
+          <div class="p-4 rounded-xl border ${st.card} flex flex-col gap-3 transition-colors">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div class="space-y-1 text-sm">
                 <div class="flex flex-wrap items-center gap-2">
                   <strong class="font-serif text-navy">${escapeHtml(a.folio)}</strong>
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${badgeCls}">${escapeHtml(a.status)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${st.badge}">${escapeHtml(a.status)}</span>
                   <span class="text-xs text-steel">${a.date} · <strong>${escapeHtml(a.time)} hrs</strong></span>
                 </div>
                 <p class="font-semibold text-navy">${escapeHtml(a.clientName)} (${escapeHtml(a.clientPhone)})</p>
-                <p class="text-xs text-steel">${escapeHtml(a.serviceName)} con <strong>${escapeHtml(a.barberName)}</strong> · ${escapeHtml(a.paymentMethod)} · Apartado: ${formatMoney(a.deposit)} · Resta: ${formatMoney(a.balance)}</p>
+                <p class="text-xs text-steel">${escapeHtml(a.serviceName)} con <strong>${escapeHtml(a.barberName)}</strong> · Apartado: ${formatMoney(a.deposit)} · Resta: ${formatMoney(a.balance)}</p>
+                ${a.notes ? `<p class="text-xs text-navyMid italic">Nota: ${escapeHtml(a.notes)}</p>` : ''}
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" onclick="updateApptStatus('${escapeHtml(a.id)}','Pendiente de comprobante')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-amber-50 text-amber-900 border border-amber-200">Pendiente</button>
-                <button type="button" onclick="updateApptStatus('${escapeHtml(a.id)}','Confirmada')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-iceSoft text-royal border border-royal/30">Confirmar</button>
-                <button type="button" onclick="updateApptStatus('${escapeHtml(a.id)}','Completada')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">Completada</button>
-                <button type="button" onclick="updateApptStatus('${escapeHtml(a.id)}','Cancelada')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-dangerBg text-danger border border-red-200">Cancelar</button>
+                <button type="button" onclick="updateApptStatus('${escapeHtml(a.id)}','Pendiente de comprobante')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold ${a.status === 'Pendiente de comprobante' ? 'bg-amber-500 text-white' : 'bg-white text-amber-900 border border-amber-300 hover:bg-amber-50'}">Pendiente</button>
+                <button type="button" onclick="updateApptStatus('${escapeHtml(a.id)}','Confirmada')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold ${a.status === 'Confirmada' ? 'bg-emerald-600 text-white' : 'bg-white text-emerald-800 border border-emerald-300 hover:bg-emerald-50'}">Confirmar</button>
+                <button type="button" onclick="updateApptStatus('${escapeHtml(a.id)}','Completada')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold ${a.status === 'Completada' ? 'bg-royal text-white' : 'bg-white text-blue-900 border border-blue-300 hover:bg-iceSoft'}">Completada</button>
+                <button type="button" onclick="updateApptStatus('${escapeHtml(a.id)}','Cancelada')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold ${a.status === 'Cancelada' ? 'bg-danger text-white' : 'bg-white text-danger border border-red-200 hover:bg-dangerBg'}">Cancelar</button>
                 <button type="button" onclick="deleteAppointment('${escapeHtml(a.id)}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium text-steel hover:bg-dangerBg hover:text-danger">Eliminar</button>
               </div>
             </div>
-            <div class="flex flex-wrap gap-2 pt-2 border-t border-borderSubtle/70">
-              <a href="${buildWaUrl(waBarberRaw, buildTicketMessage(a, 'barber'))}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-[11px] font-semibold hover:bg-emerald-800">WhatsApp barbero (${waBarberRaw})</a>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-black/5">
+              <a href="${buildWaUrl(waBarberRaw, buildTicketMessage(a, 'barber'))}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-[11px] font-semibold hover:bg-emerald-800">WhatsApp barbero</a>
               <a href="${buildWaUrl(a.clientPhone, buildTicketMessage(a, 'client'))}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-navy text-white text-[11px] font-semibold hover:bg-royal">WhatsApp cliente (${escapeHtml(a.clientPhone)})</a>
             </div>
           </div>
@@ -2350,12 +2753,97 @@
 
     window.updateApptStatus = async function(id, status) {
       const a = appState.appointments.find(x => x.id === id);
-      if (a) { a.status = status; const ok = await persistState(); if (ok) showToast(`Cita actualizada: ${status}`); }
+      if (a) {
+        a.status = status;
+        const ok = await persistState();
+        if (ok) showToast(`Cita marcada como: ${status}`);
+      }
     };
     window.deleteAppointment = async function(id) {
       appState.appointments = appState.appointments.filter(x => x.id !== id);
       const ok = await persistState();
       if (ok) showToast('Cita eliminada.');
+    };
+
+    window.setAdminOrderFilter = function(filter) {
+      adminOrderFilter = filter;
+      document.querySelectorAll('.order-filter-btn').forEach(btn => {
+        btn.className = btn.dataset.orderFilter === filter
+          ? 'order-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white'
+          : 'order-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-borderSubtle text-steel';
+      });
+      renderAdminOrders();
+    };
+
+    function renderAdminOrders() {
+      const active = appState.orders.filter(o => o.status !== 'Cancelado');
+      const deposits = active.reduce((s, o) => s + Number(o.deposit || 0), 0);
+      const balances = active.reduce((s, o) => s + Number(o.balance || 0), 0);
+      const waBarberRaw = sanitizePhone(appState.config.whatsappNumber) || '5658873798';
+
+      document.getElementById('admin-order-stats-cards').innerHTML = `
+        <div class="bg-white p-4 rounded-xl border border-borderSubtle"><p class="text-xs text-steel">Pedidos activos</p><p class="font-serif font-bold text-2xl text-navy mt-1">${active.length}</p></div>
+        <div class="bg-white p-4 rounded-xl border border-borderSubtle"><p class="text-xs text-steel">Adelantos</p><p class="font-serif font-bold text-2xl text-royal mt-1">$${deposits.toLocaleString('es-MX')}</p></div>
+        <div class="bg-white p-4 rounded-xl border border-borderSubtle"><p class="text-xs text-steel">Por cobrar al entregar</p><p class="font-serif font-bold text-2xl text-navyMid mt-1">$${balances.toLocaleString('es-MX')}</p></div>
+      `;
+
+      let list = [...appState.orders].sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+      if (adminOrderFilter === 'pendientes') list = list.filter(o => o.status === 'Pendiente de comprobante');
+      if (adminOrderFilter === 'confirmados') list = list.filter(o => o.status === 'Confirmado');
+      if (adminOrderFilter === 'entregados') list = list.filter(o => o.status === 'Entregado');
+      if (adminOrderFilter === 'cancelados') list = list.filter(o => o.status === 'Cancelado');
+
+      const container = document.getElementById('admin-orders-list');
+      if (!list.length) {
+        container.innerHTML = `<div class="p-6 text-center bg-white rounded-xl border border-borderSubtle text-sm text-steel">No hay pedidos en este filtro.</div>`;
+        return;
+      }
+      container.innerHTML = list.map(o => {
+        const st = getStatusStyle(o.status);
+        const itemsList = (o.items || []).map(i => `${i.qty}x ${escapeHtml(i.name)}`).join(', ');
+        return `
+          <div class="p-4 rounded-xl border ${st.card} flex flex-col gap-3 transition-colors">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="space-y-1 text-sm">
+                <div class="flex flex-wrap items-center gap-2">
+                  <strong class="font-serif text-navy">${escapeHtml(o.folio)}</strong>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${st.badge}">${escapeHtml(o.status)}</span>
+                  <span class="text-xs text-steel">${o.date} · ${escapeHtml(o.time)} hrs</span>
+                </div>
+                <p class="font-semibold text-navy">${escapeHtml(o.clientName)} (${escapeHtml(o.clientPhone)})</p>
+                <p class="text-xs text-navyMid font-medium">${itemsList}</p>
+                <p class="text-xs text-steel">Total: ${formatMoney(o.total)} · Adelanto: ${formatMoney(o.deposit)} · Resta: ${formatMoney(o.balance)}</p>
+                ${o.notes ? `<p class="text-xs text-navyMid italic">Nota: ${escapeHtml(o.notes)}</p>` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="updateOrderStatus('${escapeHtml(o.id)}','Pendiente de comprobante')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold ${o.status === 'Pendiente de comprobante' ? 'bg-amber-500 text-white' : 'bg-white text-amber-900 border border-amber-300 hover:bg-amber-50'}">Pendiente</button>
+                <button type="button" onclick="updateOrderStatus('${escapeHtml(o.id)}','Confirmado')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold ${o.status === 'Confirmado' ? 'bg-emerald-600 text-white' : 'bg-white text-emerald-800 border border-emerald-300 hover:bg-emerald-50'}">Confirmar</button>
+                <button type="button" onclick="updateOrderStatus('${escapeHtml(o.id)}','Entregado')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold ${o.status === 'Entregado' ? 'bg-royal text-white' : 'bg-white text-blue-900 border border-blue-300 hover:bg-iceSoft'}">Entregado</button>
+                <button type="button" onclick="updateOrderStatus('${escapeHtml(o.id)}','Cancelado')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold ${o.status === 'Cancelado' ? 'bg-danger text-white' : 'bg-white text-danger border border-red-200 hover:bg-dangerBg'}">Cancelar</button>
+                <button type="button" onclick="deleteOrder('${escapeHtml(o.id)}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium text-steel hover:bg-dangerBg hover:text-danger">Eliminar</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-black/5">
+              <a href="${buildWaUrl(waBarberRaw, buildOrderMessage(o, 'barber'))}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-[11px] font-semibold hover:bg-emerald-800">WhatsApp barbero</a>
+              <a href="${buildWaUrl(o.clientPhone, buildOrderMessage(o, 'client'))}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-navy text-white text-[11px] font-semibold hover:bg-royal">WhatsApp cliente (${escapeHtml(o.clientPhone)})</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.updateOrderStatus = async function(id, status) {
+      const o = appState.orders.find(x => x.id === id);
+      if (!o) return;
+      applyOrderStockTransition(o, status);
+      o.status = status;
+      const ok = await persistState();
+      if (ok) showToast(`Pedido marcado como: ${status}`);
+    };
+    window.deleteOrder = async function(id) {
+      appState.orders = appState.orders.filter(x => x.id !== id);
+      const ok = await persistState();
+      if (ok) showToast('Pedido eliminado.');
     };
 
     function renderAdminProducts() {
@@ -2415,7 +2903,7 @@
                 </div>
                 <div>
                   <label class="block text-steel font-semibold mb-1">URL imagen (opcional)</label>
-                  <input type="text" id="prd-img-${escapeHtml(p.id)}" value="${escapeHtml(p.image || '')}" placeholder="Automática SVG" class="w-full px-2.5 py-1.5 rounded-lg border border-borderSubtle">
+                  <input type="text" id="prd-img-${escapeHtml(p.id)}" value="${escapeHtml(p.image || '')}" placeholder="Automática" class="w-full px-2.5 py-1.5 rounded-lg border border-borderSubtle">
                 </div>
               </div>
             </div>
@@ -2510,7 +2998,7 @@
               </div>
               <div class="lg:col-span-2">
                 <label class="block text-steel font-semibold mb-1">URL imagen (opcional)</label>
-                <input type="text" id="srv-img-${escapeHtml(s.id)}" value="${escapeHtml(s.image || '')}" placeholder="Automática SVG" class="w-full px-2.5 py-1.5 rounded-lg border border-borderSubtle">
+                <input type="text" id="srv-img-${escapeHtml(s.id)}" value="${escapeHtml(s.image || '')}" placeholder="Automática" class="w-full px-2.5 py-1.5 rounded-lg border border-borderSubtle">
               </div>
             </div>
           </div>
@@ -2703,7 +3191,6 @@
       if (ok) showToast('Horarios, datos bancarios y configuración actualizados.');
     };
 
-    // Actualización automática cada 30 segundos
     setInterval(() => {
       renderLiveStatus();
       if (booking.step === 2) renderCalendar();
